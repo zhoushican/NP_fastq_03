@@ -1,0 +1,11 @@
+epi_annotation_name	harmony_level2_name	harmony_level3_name	notes
+Goblet	Secretory	Goblet	MUC5AC/TFF3/AGR2 cluster
+Secretory_Club	Secretory	Club	SCGB1A1/SCGB3A1/TSPAN8
+Secretory_Goblet	Secretory	Goblet	legacy level2 name; maps to Secretory/Goblet
+Cycling_Basal	Cycling	Cycling_Basal	Proliferating basal lineage (0725 cluster 12)
+Cycling	Cycling	Cycling	Generic cycling epithelial
+Cycling_epithelial	Cycling	Cycling	Alias for generic cycling
+Squamous_metaplastic	Suprabasal	Squamous_metaplastic	level3 only; SERPINB4/KRT17/SERPINB5
+Brush_Tuft	Tuft	Tuft	
+Glandular	Glandular_Serous	Glandular_Serous	0725 Glandular
+Glandular_serous	Glandular_Serous	Glandular_Serous	

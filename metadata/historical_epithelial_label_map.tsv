@@ -1,0 +1,28 @@
+historical_label	current_level2	current_level3	source_project	use_note
+Basal	Basal	Basal	0723_basic_epi;NP_fastq_02_core5	core epithelial label
+Suprabasal	Suprabasal	Suprabasal	0723_basic_epi;NP_fastq_02_core5	core epithelial label
+Secretory	Secretory	Club_or_Goblet	0723_basic_epi;NP_fastq_02_core5	legacy coarse secretory label; split by marker evidence when possible
+Glandular	Glandular_Serous	Glandular_Serous	0723_basic_epi;NP_fastq_02_core5	legacy coarse glandular label
+Ciliated	Ciliated	Ciliated	0723_basic_epi;NP_fastq_02_core5	core epithelial label
+Secretory_Goblet	Secretory	Goblet	NP_fastq_02_TrackA	legacy level2 label; do not reuse as current level2
+Secretory_Club	Secretory	Club	NP_fastq_TrackB	current Track B subtype mapped to Track A
+Goblet	Secretory	Goblet	NP_fastq_TrackB	current Track B subtype mapped to Track A
+Glandular_Serous	Glandular_Serous	Glandular_Serous	NP_fastq_TrackA	current finalized label
+Cycling	Cycling	Cycling_Basal	NP_fastq_TrackA	current finalized level2 for MKI67+ epithelial cells
+Cycling_Basal	Cycling	Cycling_Basal	NP_fastq_TrackB;epithelial_GRN	cycling basal-like epithelial state
+Squamous_metaplastic	Suprabasal	Squamous_metaplastic	NP_fastq_TrackB	current level3 state under Suprabasal
+Basal_Activated_FN1	Basal	Basal_Activated_FN1	epithelial_GRN	historical fine state; use as KLF5/Hypoxia hypothesis source
+Suprabasal_Squamous_POSTN_TNC	Suprabasal	Suprabasal	epithelial_GRN	historical fine state; compare with current Suprabasal expansion
+Metaplastic_SERPINB3_S100P	Suprabasal	Squamous_metaplastic	epithelial_GRN	historical fine state; compare with current Squamous_metaplastic and cnmf_4
+Secretory_Goblet_MUC5AC	Secretory	Goblet	epithelial_GRN	historical fine state
+Glandular_Serous_LTF_AZGP1	Glandular_Serous	Glandular_Serous	epithelial_GRN	historical fine state
+Ciliated_Mature_TUBB4B	Ciliated	Ciliated	epithelial_GRN	historical fine state
+Ciliated_Axonemal_DNAH5	Ciliated	Ciliated	epithelial_GRN	historical fine state
+Brush_Tuft	Tuft	Tuft	NP_fastq_TrackB	current Track B subtype mapped to Track A
+Ionocyte	Ionocyte	Ionocyte	NP_fastq_TrackA;NP_fastq_TrackB	rare epithelial subtype
+Inflammatory_Epithelial	Secretory	Inflammatory_Epithelial	NP_fastq_TrackB	Track B inflammatory epithelial state; inspect markers before manuscript grouping
+Epithelial_unresolved	Exclude_or_review	Exclude_or_review	NP_fastq_02_0725	unresolved old label; do not use for current statistics
+Suspect_Immune	Exclude	Exclude	NP_fastq_TrackA	suspect contaminant cluster removed from epi_main
+Suspect_Mast	Exclude	Exclude	NP_fastq_TrackA	suspect contaminant cluster removed from epi_main
+Suspect_Fibroblast	Exclude	Exclude	NP_fastq_TrackA	suspect contaminant cluster removed from epi_main
+Suspect_Endothelial	Exclude	Exclude	NP_fastq_TrackA	suspect contaminant cluster removed from epi_main

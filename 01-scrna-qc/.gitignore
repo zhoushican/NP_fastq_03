@@ -1,0 +1,8 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+参考文献
+data/*
+!data/chrY_genes.txt
+.vscode/

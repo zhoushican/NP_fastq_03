@@ -1,0 +1,66 @@
+[workspace]
+authors = ["JarningGau <jarninggau@gmail.com>"]
+channels = [
+    "https://mirrors.westlake.edu.cn/ANACONDA/cloud/conda-forge",
+    "https://mirrors.westlake.edu.cn/ANACONDA/cloud/bioconda",
+]
+name = "05-gene-program"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[tasks.init]
+cmd = "bash setup-vscode.sh"
+
+[tasks.use-r-default]
+description = "Use R from the default environment"
+cmd = "bash use-r-env.sh default"
+
+[tasks.use-r-decoupler]
+description = "Use R from the decoupler environment"
+cmd = "bash use-r-env.sh decoupler"
+
+[feature.r.dependencies]
+r-base = "4.4.3.*"
+r-languageserver = ">=0.3.17,<0.4"
+r-matrix = ">=1.7_4,<2"
+r-seurat = "5.4.0.*"
+r-qs = ">=0.27.3,<0.28"
+r-lme4 = ">=2.0_1,<3"
+"r-data.table" = ">=1.17.0,<2"
+r-tidyr = ">=1.3.1,<2"
+r-ggrepel = ">=0.9.6,<0.10"
+r-rcolorbrewer = ">=1.1_3,<2"
+r-magrittr = ">=2.0.3,<3"
+bioconductor-clusterprofiler = ">=4.14.0,<5"
+bioconductor-genomeinfodbdata = ">=1.2.13,<2"
+"bioconductor-go.db" = ">=3.20.0,<4"
+"bioconductor-org.hs.eg.db" = ">=3.20.0,<4"
+r-biocmanager = ">=1.30.27,<2"
+r-vision = ">=2.0.0,<3"
+r-rcppml = ">=0.3.7.1,<0.4"
+
+[feature.cnmf.dependencies]
+cnmf = ">=1.7.1,<2"
+scanpy = ">=1.10.0,<2"
+ipykernel = ">=7.2.0,<8"
+
+[feature.decoupler.dependencies]
+r-base = "4.5.1.*"
+bioconductor-decoupler = ">=2.16.0,<3"
+bioconductor-omnipathr = ">=3.18.4,<4"
+r-languageserver = ">=0.3.17,<0.4"
+r-matrix = ">=1.7_4,<2"
+r-seurat = "5.4.0.*"
+r-qs = ">=0.27.3,<0.28"
+r-tidyr = ">=1.3.1,<2"
+r-rcolorbrewer = ">=1.1_3,<2"
+r-magrittr = ">=2.0.3,<3"
+
+[environments]
+default = ["r"]
+cnmf = ["cnmf"]
+decoupler = ["decoupler"]
+
+[dependencies]

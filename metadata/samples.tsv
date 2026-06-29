@@ -1,0 +1,10 @@
+sample_id	condition	np_endotype	replicate	matrix_dir	velocity_sample_id	velocity_dir
+Control1	Control	control	1	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/Control1	Control	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/Control
+Control2	Control	control	2	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/Control2	Control2	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/Control2
+Control3	Control	control	3	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/Control3	Control3	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/Control3
+NP1	NP	ECRSwNP	1	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP1	NP1	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP1
+NP2	NP	ECRSwNP	2	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP2	NP2	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP2
+NP3	NP	nECRSwNP	3	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP3	NP3	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP3
+NP4	NP	ECRSwNP	4	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP4	NP4	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP4
+NP5	NP	nECRSwNP	5	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP5	NP5	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP5
+NP6	NP	nECRSwNP	6	/home/zsc/projects/NP_fastq_03/data/raw_matrix/NP_fastq/NP6	NP6	/home/zsc/projects/NP_fastq_03/data/velocyto/NP_fastq/NP6

@@ -1,0 +1,45 @@
+[workspace]
+authors = ["JarningGau <jarninggau@gmail.com>"]
+channels = [
+    "https://mirrors.westlake.edu.cn/ANACONDA/cloud/conda-forge",
+    "https://mirrors.westlake.edu.cn/ANACONDA/cloud/bioconda",
+]
+name = "06-epithelial-da"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[tasks.init]
+cmd = "bash setup-vscode.sh && pixi run Rscript setup-augur.R"
+
+[feature.r.dependencies]
+r-base = "4.5.*"
+r-languageserver = ">=0.3.17,<0.4"
+r-matrix = ">=1.7_4,<2"
+r-seurat = "5.4.0.*"
+r-qs = ">=0.27.3,<0.28"
+r-biocmanager = ">=1.30.27,<2"
+r-dplyr = ">=1.1.0,<2"
+r-tidyr = ">=1.3.0,<2"
+r-tibble = ">=3.2.0,<4"
+r-purrr = ">=1.0.0,<2"
+r-stringr = ">=1.5.0,<2"
+r-readr = ">=2.2.0,<3"
+"r-data.table" = ">=1.17.8,<2"
+r-ggplot2 = ">=4.0.2,<5"
+r-patchwork = ">=1.3.0,<2"
+r-pheatmap = ">=1.0.12,<2"
+r-scales = ">=1.3.0,<2"
+r-remotes = ">=2.5.0,<3"
+r-randomforest = ">=4.7,<5"
+bioconductor-milor = ">=2.6.0,<3"
+bioconductor-edger = ">=4.8.0,<5"
+bioconductor-singlecellexperiment = ">=1.28.0,<2"
+bioconductor-summarizedexperiment = ">=1.36.0,<2"
+bioconductor-biocneighbors = ">=2.0.0,<3"
+
+[environments]
+default = ["r"]
+
+[dependencies]

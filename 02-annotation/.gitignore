@@ -1,0 +1,20 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# R temporary files
+.Rhistory
+.RData
+.Rproj.user
+
+# analysis outputs (if generated locally)
+*.qs
+*.rds
+*.h5
+*.h5ad
+results/
+output/
+
+# OS / IDE
+.DS_Store
+*.swp

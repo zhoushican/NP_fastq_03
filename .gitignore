@@ -1,0 +1,43 @@
+# pixi environments
+**/.pixi/*
+!**/.pixi/config.toml
+
+# large / external data at project root (symlinks to /mnt/j/...)
+/data/
+
+# analysis outputs
+results/
+
+# external resource symlinks
+resources
+softwares
+
+# R temporary files
+.Rhistory
+.RData
+.Rproj.user
+Rplots.pdf
+
+# runtime logs / accidental outputs in scripts/
+**/omnipathr-log/
+**/scripts/4
+
+# IDE
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# large binaries
+04-grn/bin/
+
+# reference papers (not code)
+**/papers/
+**/参考文献/
+
+# generated analysis artifacts
+*.qs
+*.h5
+*.h5ad
+output/

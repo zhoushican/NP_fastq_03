@@ -1,0 +1,10 @@
+# annotation_marker_pred values treated as epithelial for subsetting
+Epithelial
+Basal
+Suprabasal
+Secretory_Goblet
+Glandular_Serous
+Ciliated
+Ionocyte
+Tuft
+Cycling
