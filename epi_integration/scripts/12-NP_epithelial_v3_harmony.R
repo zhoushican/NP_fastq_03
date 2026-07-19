@@ -1,3 +1,4 @@
+## DEPRECATED: use NP_fastq course scripts (13-15 / 11-13) + run_course_consistent_82409_v3_ccreg.sh
 setwd("scripts")
 suppressPackageStartupMessages({
   library(Seurat)

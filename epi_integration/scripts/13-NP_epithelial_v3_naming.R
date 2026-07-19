@@ -1,3 +1,4 @@
+## DEPRECATED: use NP_fastq course scripts (13-15 / 11-13) + run_course_consistent_82409_v3_ccreg.sh
 setwd("scripts")
 suppressPackageStartupMessages({
   library(Seurat)
@@ -15,7 +16,7 @@ source("../R/epithelial_io.R")
 ## write full object + clean object + annotation table + UMAPs.
 
 clustered_qs <- "../../results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clustered.qs"
-markers_file <- "../data/NP_epithelial_markers.tsv"
+markers_file <- "../../epi_annotation/data/NP_epithelial_markers.tsv"  # ponytail: shared marker sheet
 out_dir <- "../../results/epi_integration/course_consistent_82409_v3/harmony"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
@@ -50,6 +51,9 @@ if (!"data" %in% Layers(epi[["RNA"]])) epi <- NormalizeData(epi, verbose = FALSE
 Idents(epi) <- "epithelial_clusters"
 clusters <- levels(factor(epi$epithelial_clusters))
 message("clusters: ", length(clusters))
+
+## ponytail: snapseed helper hardcodes seurat_clusters
+epi$seurat_clusters <- epi$epithelial_clusters
 
 ## --- marker-based subtype prediction per cluster (snapseed roc/expr) ---
 markers <- read_epithelial_markers(markers_file)

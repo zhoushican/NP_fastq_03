@@ -2,19 +2,18 @@
 
 本文件为在 `/home/zsc/projects/NP_fastq_03` 中工作的 AI Agent（Cursor / Codex 等）提供操作约定。
 
-**本项目主线为 Track B**（逐样本上皮 → `epi_integration`），不覆盖 `NP_fastq` / `NP_fastq_01` / `NP_fastq_02` 的 `results/`。
+**发表主线对齐 `/home/zsc/projects/NP_fastq`：`course_consistent_82409_v3_ccreg`**（ScaleData 回归细胞周期）。旧 Track A / Track B / 0725 / snapseed 快捷脚本仅作历史或敏感性对照，不覆盖 `NP_fastq*` 的 `results/`。
 
 ---
 
 ## 项目意图
 
-课程式、可复现的 **NP vs Control 鼻息肉 scRNA-seq** 分析。结构对齐 SC00 `sc06`：
+课程式、可复现的 **NP vs Control 鼻息肉 scRNA-seq** 分析。结构对齐 SC00 `sc06` 与 `NP_fastq`：
 
 ```text
-01-scrna-qc → 02-annotation → 03-integration
+01-scrna-qc → 02-annotation/04 → 03-integration/13–15
                     ↓
-         轨 A: 03-integration/08–11（Harmony 上皮定稿）
-         轨 B: epi_annotation → epi_integration（逐样本上皮）
+         epi_annotation/03–04 → epi_integration/11–13 (v3_ccreg)
                     ↓
          04-grn / 05-from-pathway-to-program / 06-epithelial-da
 ```
@@ -23,54 +22,33 @@
 
 ---
 
-## 当前分析状态（2025-06）
+## 当前分析状态（2026-07）
 
 | 阶段 | 状态 |
 |------|------|
-| QC + filtered Seurat | ✅ 完成 |
-| 逐样本 auto screen | ✅ 9/9 |
-| 全细胞 Harmony | ✅ `results/integration/harmony/seurat_object.qs` |
-| **轨 A** 上皮定稿 | ✅ level2 Secretory + level3 Club/Goblet；Cycling cluster 16 |
-| **轨 B** 上皮注释 + Harmony | ✅ 23,906 cells；Unknown=0；Exclude 已剔除 |
-| 04-grn | Track B 上皮 pySCENIC + 二分组/三分组下游 |
-| 05-from-pathway-to-program | Track B 上皮 cNMF + PROGENy |
-| 06-epithelial-da | ✅ 组成 / miloR / Augur-like / pseudobulk |
-| **NP_fastq_01 从头复现** | ✅ course→0725 main5；miloR/Augur/pseudobulk 与 01 同向 |
+| QC + filtered Seurat | ✅ 82,409（`np_filtered_qc_seurat.rds`）|
+| course v3 脚本同步自 NP_fastq | ✅ `04` / `13–15` / epi `03–04` / epi-int `11–13` + `R/np_course_helpers.R` |
+| v3_ccreg 命名表（种子） | ✅ 已从 NP_fastq 拷入 `.../v3_ccreg/harmony/annotation_integrated_epithelial.tsv` |
+| v3_ccreg 全链重跑 + 19/19 审计 | ⏳ 用 `scripts/run_course_consistent_82409_v3_ccreg.sh` |
+| 旧 Track A / Track B / 0725 复现 | 历史对照（勿作最终统计）|
 
 ### 定稿对象路径（优先使用）
 
-**轨 A（批次校正后统一 cluster）：**
+**正式下游入口（v3_ccreg clean）：**
 
 ```text
-results/annotation/harmony_epithelial/cluster_annotation/np_harmony_epithelial_seurat_with_final_annotation.qs
-results/annotation/harmony_epithelial/cluster_annotation/np_harmony_epithelial_seurat_epithelial_keep.qs
-results/annotation/harmony_epithelial/cluster_annotation/np_harmony_epithelial_cluster_annotation_final.tsv
+results/epi_integration/course_consistent_82409_v3_ccreg/harmony/seurat_object_clean.qs
+results/epi_integration/course_consistent_82409_v3_ccreg/harmony/seurat_object.qs
+results/epi_integration/course_consistent_82409_v3_ccreg/harmony/annotation_integrated_epithelial.tsv
+results/course_consistent_82409_v3_ccreg_audit/invariant_checks.tsv
 ```
 
-Metadata 列：`epithelial_level2_final`, `epithelial_level3_final`
+Metadata 列：`epithelial_subtype_final`, `epithelial_parent_final`, `is_epithelial_clean`
 
-下游 GRN / cNMF / DA 优先使用 `np_harmony_epithelial_seurat_epithelial_keep.qs`（35,728 epithelial_keep cells），不要用含 Suspect 污染 cluster 的对象直接做机制分析。
+编排：`bash scripts/run_course_consistent_82409_v3_ccreg.sh`  
+敏感性（不回归细胞周期）：`epi_integration/12` 加 `--no-ccreg`，输出目录改用 `course_consistent_82409_v3`。
 
-**轨 B（逐样本注释映射）：**
-
-```text
-results/epi_integration/NP_epithelial_integrated/harmony/seurat_object.qs
-```
-
-Metadata 列：`epithelial_subtype`
-
-**NP_fastq_01 复现（0725 main5，独立目录，勿覆盖以上定稿）：**
-
-```text
-results/repro_np_fastq_01/epi_integration/NP_epithelial_integrated/harmony/marker_naming_0725/seurat_object_0725_marker_named.qs
-results/repro_np_fastq_01/.../ecrs_downstream/{proportion,miloR_DA_results,Augur_results,pseudo_bulk_by_celltype}/
-results/repro_np_fastq_01/repro_vs_np_fastq_01_proportion.tsv
-results/repro_np_fastq_01/mapping_trackB_vs_0725.tsv
-```
-
-Metadata 列：`epithelial_subtype_0725`（Squamous→Suprabasal、Club+Goblet→Secretory）。
-编排：`scripts/run_repro_np_fastq_01_from_scratch.sh`；依赖修复：`epi_integration/scripts/bootstrap_milo_augur_deps.sh`。
-环境变量：`NP_EPI_ANN_ROOT` / `NP_EPI_INT_ROOT` / `ECRS_INPUT_MODE=0725`。
+**历史对照（勿默认引用）：** Track A `harmony_epithelial`、Track B `NP_epithelial_integrated`、`repro_np_fastq_01` 0725 main5。
 
 ---
 
