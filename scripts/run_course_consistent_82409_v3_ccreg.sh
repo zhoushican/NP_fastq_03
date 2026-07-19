@@ -37,6 +37,7 @@ run bash -lc "cd '${REPO}/03-integration' && pixi install --frozen 2>/dev/null |
 # 3) epithelial per-sample + apply manual annotations (if present)
 run bash -lc "cd '${REPO}/epi_annotation' && pixi install --frozen 2>/dev/null || pixi install; \
   pixi run Rscript scripts/03-NP_epithelial_course_per_sample_82409.R \
+    --force \
     --input '${REPO}/${L1}/epithelial_candidates/seurat_object_counts.qs' \
     --outdir '${REPO}/${EPI_ANN}/per_sample'; \
   pixi run Rscript scripts/04-NP_epithelial_apply_manual_annotations_82409.R \

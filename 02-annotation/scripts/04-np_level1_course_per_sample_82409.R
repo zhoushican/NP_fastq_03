@@ -297,6 +297,10 @@ for (sample_id in sample_ids) {
   annotation_template$note <- ""
 
   annotation_file <- file.path(out_dir, "annotation.txt")
+  ## ponytail: --force regenerates annotation from snapseed (stale short-script schema breaks here)
+  if (force && file.exists(annotation_file)) {
+    file.rename(annotation_file, paste0(annotation_file, ".bak_before_force"))
+  }
   if (!file.exists(annotation_file)) {
     np_write_tsv(
       annotation_template[, c(
@@ -309,6 +313,11 @@ for (sample_id in sample_ids) {
     annotation <- annotation_template
   } else {
     annotation <- read.delim(annotation_file, stringsAsFactors = FALSE, check.names = FALSE)
+    ## accept legacy celltype_level1 column from short-script runs
+    if (!"celltype_level1_course" %in% colnames(annotation) &&
+        "celltype_level1" %in% colnames(annotation)) {
+      annotation$celltype_level1_course <- annotation$celltype_level1
+    }
     required <- c("cluster", "celltype_level1_course")
     if (length(setdiff(required, colnames(annotation)))) {
       stop("annotation.txt is missing required columns for ", sample_id)
