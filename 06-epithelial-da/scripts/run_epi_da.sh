@@ -34,7 +34,8 @@ NP 上皮三分组差异分析
   bash scripts/run_epi_da.sh 02           # 仅 miloR
   bash scripts/run_epi_da.sh 03 04        # Augur + pseudobulk
 
-输出: results/epithelial_da/{proportion,miloR,augur,pseudobulk}/
+输出: results/epithelial_da_v3_main5_v1/{proportion,miloR,augur,pseudobulk}/
+  (override via NP_EPI_DA_OUT / NP_EPI_DA_INPUT / NP_EPI_DA_VARIANT)
 EOF
 }
 

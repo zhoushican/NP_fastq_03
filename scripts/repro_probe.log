@@ -1,0 +1,19 @@
+OMP_NUM_THREADS=<unset> OPENBLAS/MKL threads env as-is
+
+=== RUN 1 ===
+=== RUN 2 ===
+
+--- Harmony embedding run1 vs run2 ---
+max abs diff   : 0 
+mean abs diff  : 0 
+identical?     : TRUE 
+
+--- Clustering run1 vs run2 (res=0.4) ---
+n clusters run1: 19 
+n clusters run2: 19 
+ARI run1~run2  : 1 
+
+--- Run1 vs STORED (RNA_snn_res.0.4) on 82409 common cells ---
+ARI run1~stored: 1 
+
+DONE

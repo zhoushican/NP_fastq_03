@@ -1,0 +1,114 @@
+
+========== epi_da 01 proportion ==========
+Fontconfig warning: using without calling FcInit()
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1/proportion
+
+========== epi_da 02 miloR ==========
+Sample distribution:
+          
+           Control1 Control2 Control3  NP1  NP2  NP3  NP4  NP5  NP6
+  control      2854     6637     2824    0    0    0    0    0    0
+  nECRSwNP        0        0        0    0    0 4850    0 2553 1260
+  ECRSwNP         0        0        0 2080 9064    0  875    0    0
+Warning messages:
+1: Layer ‘data’ is empty 
+2: Layer ‘scale.data’ is empty 
+Constructing kNN graph with k:30
+Checking valid object
+Running refined sampling with graph
+Checking meta.data validity
+Counting cells in neighbourhoods
+'as(<dgTMatrix>, "dgCMatrix")' is deprecated.
+Use 'as(., "CsparseMatrix")' instead.
+See help("Deprecated") and help("Matrix-deprecated").
+
+=== miloR: ECRSwNP_vs_control ===
+Using TMM normalisation
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+  Valid neighborhoods: 2413; significant: 778
+Converting group_by to factor...
+Fontconfig warning: using without calling FcInit()
+Adding nhood effect sizes to neighbourhood graph attributes
+
+=== miloR: nECRSwNP_vs_control ===
+Using TMM normalisation
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+  Valid neighborhoods: 2413; significant: 420
+Converting group_by to factor...
+Adding nhood effect sizes to neighbourhood graph attributes
+
+=== miloR: ECRSwNP_vs_nECRSwNP ===
+Using TMM normalisation
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+  Valid neighborhoods: 2413; significant: 0
+Converting group_by to factor...
+Adding nhood effect sizes to neighbourhood graph attributes
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1/miloR
+
+========== epi_da 03 Augur ==========
+Augur subsampled to 2000 cells (max 400 per cell type)
+
+=== Augur-like: control_vs_disease ===
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+   cell_type       auc       auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9985514 0.0008445572     400         9              TRUE
+2 Suprabasal 0.9971744 0.0030091502     400         9              TRUE
+3  Secretory 0.9945826 0.0063221217     400         9              TRUE
+4   Ciliated 0.9639320 0.0204599905     400         9              TRUE
+5  Glandular 0.9298706 0.0358878261     400         7              TRUE
+
+=== Augur-like: ECRSwNP_vs_control ===
+   cell_type       auc       auc_sd n_cells n_samples blocked_by_sample
+1  Secretory 0.9998624 0.0004351259     273         6              TRUE
+2 Suprabasal 0.9998253 0.0004858581     298         6              TRUE
+3      Basal 0.9988483 0.0013441822     314         6              TRUE
+4   Ciliated 0.9623721 0.0533468130     276         6              TRUE
+
+=== Augur-like: nECRSwNP_vs_control ===
+   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9800155 0.01629697     264         6              TRUE
+2 Suprabasal 0.9695782 0.01838258     198         6              TRUE
+3  Secretory 0.9686668 0.01351474     225         6              TRUE
+4   Ciliated 0.9473671 0.05229888     353         6              TRUE
+5  Glandular 0.9299365 0.03516163     398         6              TRUE
+
+=== Augur-like: ECRSwNP_vs_nECRSwNP ===
+   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1  Secretory 0.9095200 0.05931299     302         6              TRUE
+2 Suprabasal 0.9057836 0.06064182     304         6              TRUE
+3      Basal 0.7055250 0.14978197     222         6              TRUE
+4   Ciliated 0.4226751 0.12994678     171         6              TRUE
+Fontconfig warning: using without calling FcInit()
+null device 
+          1 
+Scale for colour is already present.
+Adding another scale for colour, which will replace the existing scale.
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1/augur
+
+========== epi_da 04 pseudobulk ==========
+Keeping cell types for pseudobulk: Ciliated, Basal, Suprabasal, Secretory
+==> Cell type: Basal
+==> Cell type: Ciliated
+==> Cell type: Secretory
+==> Cell type: Suprabasal
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1/pseudobulk
+
+Done: run_epi_da (all)

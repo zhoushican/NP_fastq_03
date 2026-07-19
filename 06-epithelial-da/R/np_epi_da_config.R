@@ -1,11 +1,27 @@
-## Shared config for NP_fastq_03 Track B differential abundance / pseudobulk.
+## Shared config for NP_fastq_03 formal v3-main5 differential abundance / pseudobulk.
+##
+## Formal branch: course_consistent_82409_v3 → seurat_object_clean_main5_v1.qs
+## Do NOT mix with v3_ccreg / Track A / Track B / local divergent v3 naming.
 
 np_epi_da_config <- function() {
+  ## NP_EPI_DA_VARIANT overrides output tag only; input stays main5_v1 unless NP_EPI_DA_INPUT set.
+  variant <- Sys.getenv("NP_EPI_DA_VARIANT", "v3_main5_v1")
+  input_qs <- Sys.getenv(
+    "NP_EPI_DA_INPUT",
+    "../../results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs"
+  )
+  out_root <- Sys.getenv(
+    "NP_EPI_DA_OUT",
+    paste0("../../results/epithelial_da_", variant)
+  )
   list(
-    input_qs = "../../results/epi_integration/NP_epithelial_integrated/harmony/seurat_object.qs",
+    input_qs = input_qs,
     sample_map_file = "../../metadata/samples.tsv",
-    out_root = "../../results/epithelial_da",
-    celltype_col = "epithelial_subtype",
+    out_root = out_root,
+    ## parent-level DA is the primary unit for composition/Milo/Augur/pseudobulk
+    celltype_col = "epithelial_parent_final",
+    ## Level3 kept in object for secondary / mechanism follow-ups
+    subtype_col = "epithelial_subtype_final",
     sample_col = "sample_id",
     group_col = "np_endotype",
     group_levels = c("control", "nECRSwNP", "ECRSwNP"),
@@ -18,9 +34,11 @@ np_epi_da_config <- function() {
     augur_n_threads = 4L,
     augur_n_subsamples = 10L,
     augur_subsample_size = 20L,
-    augur_folds = 2L,
+    augur_folds = 3L,
     augur_max_cells_per_type = 400L,
     augur_rf_trees = 50L,
+    ## sample-blocked CV (required): cells from the same sample never split across folds
+    augur_block_by_sample = TRUE,
     pb_min_cells_per_sample = 30L,
     pb_min_samples_per_group = 2L,
     pb_min_cells_per_group_total = 50L,

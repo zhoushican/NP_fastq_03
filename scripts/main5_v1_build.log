@@ -1,0 +1,9 @@
+Loaded: /home/zsc/projects/NP_fastq/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean.qs
+  ncol=35340
+Keeping 32997/35340 cells across parents: Basal, Suprabasal, Secretory, Ciliated, Glandular
+[1] TRUE
+Saved main5 snapshot -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs
+Manifest/audit -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/main5_v1
+
+ Secretory Suprabasal      Basal  Glandular   Ciliated 
+     10985      10375       5093       3577       2967 

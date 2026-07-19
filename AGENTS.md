@@ -34,19 +34,24 @@
 
 ### 定稿对象路径（优先使用）
 
-**正式下游入口（v3_ccreg clean）：**
+**正式下游入口（v3-main5，对齐 NP_fastq 审计 v3）：**
 
 ```text
-results/epi_integration/course_consistent_82409_v3_ccreg/harmony/seurat_object_clean.qs
-results/epi_integration/course_consistent_82409_v3_ccreg/harmony/seurat_object.qs
-results/epi_integration/course_consistent_82409_v3_ccreg/harmony/annotation_integrated_epithelial.tsv
-results/course_consistent_82409_v3_ccreg_audit/invariant_checks.tsv
+# 来源：NP_fastq course_consistent_82409_v3 clean（35,340）→ main5 快照
+results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs
+results/epi_integration/course_consistent_82409_v3/main5_v1/AUDIT_SUMMARY.md
+results/epithelial_da_v3_main5_v1/          # 06 DA（优先）
+results/epithelial_program_v3_main5_v1/     # 05（下一步）
+results/grn/np_epi_main_v3_main5_v1_*/      # 04（再下一步）
+results/trajectory_v3_lineage_v1/           # 08 轨迹分支（与 DA 并行规划）
 ```
 
-Metadata 列：`epithelial_subtype_final`, `epithelial_parent_final`, `is_epithelial_clean`
+main5 筛选：`is_epithelial_clean` + parent ∈ Basal/Suprabasal/Secretory/Ciliated/Glandular → **32,997**。  
+编排：`bash scripts/run_v3_main5_da.sh`（先快照再 06）。  
+勿与 `v3_ccreg` / 本地未对齐 Level1 的 v3 命名结果混用。
 
-编排：`bash scripts/run_course_consistent_82409_v3_ccreg.sh`  
-敏感性（不回归细胞周期）：`epi_integration/12` 加 `--no-ccreg`，输出目录改用 `course_consistent_82409_v3`。
+**敏感性 / 历史（勿作最终统计）：** `v3_ccreg`、Track A/B、0725 main5。  
+`epi_integration/12 --no-ccreg` → `course_consistent_82409_v3`（本仓本地重跑，命名可能与 NP_fastq 审计 v3 不同）。
 
 **历史对照（勿默认引用）：** Track A `harmony_epithelial`、Track B `NP_epithelial_integrated`、`repro_np_fastq_01` 0725 main5。
 
