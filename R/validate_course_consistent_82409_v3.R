@@ -370,6 +370,11 @@ write_tsv(candidate_source, file.path(output_dir, "candidate_source_by_sample.ts
 write_tsv(object_counts, file.path(output_dir, "object_cell_counts.tsv"))
 write_tsv(checks, file.path(output_dir, "invariant_checks.tsv"))
 
+v2_delta_line <- if (have_v2) {
+  paste0("- v2 to v3 clean-cell delta: ", length(clean_cells) - length(v2_clean_cells))
+} else {
+  "- v2 to v3 clean-cell delta: NA (v2 objects not present)"
+}
 summary_lines <- c(
   paste0("# ", epi_variant, " audit"),
   "",
@@ -378,7 +383,7 @@ summary_lines <- c(
   paste0("- Epithelial candidates: ", length(candidate_cells)),
   paste0("- Clean epithelial cells: ", length(clean_cells)),
   paste0("- Excluded after integrated review: ", length(harmony_cells) - length(clean_cells)),
-  paste0("- v2 to v3 clean-cell delta: ", length(clean_cells) - length(v2_clean_cells)),
+  v2_delta_line,
   paste0("- Checks passed: ", sum(checks$pass), "/", nrow(checks)),
   "",
   "The v3 branch restores cycling cells only when epithelial lineage evidence is strong.",
@@ -387,10 +392,8 @@ summary_lines <- c(
 writeLines(summary_lines, file.path(output_dir, "AUDIT_SUMMARY.md"))
 writeLines(capture.output(sessionInfo()), file.path(output_dir, "sessionInfo.txt"))
 
-rm(
-  candidate, harmony, clean, v2_harmony, v2_clean,
-  candidate_meta, harmony_meta, clean_meta, v2_harmony_meta
-)
+rm(candidate, harmony, clean, candidate_meta, harmony_meta, clean_meta)
+if (have_v2) rm(v2_harmony, v2_clean, v2_harmony_meta)
 gc()
 
 failed <- checks$check[!checks$pass]
