@@ -26,7 +26,10 @@ logfc_threshold <- as.numeric(get_arg("--logfc", "0.25"))
 top_n <- as.integer(get_arg("--top-n", "20"))
 force_markers <- "--force-markers" %in% args
 
-integration_root <- file.path(project_dir, "results/epi_integration/NP_epithelial_integrated")
+integration_root <- Sys.getenv(
+  "NP_EPI_INT_ROOT",
+  file.path(project_dir, "results/epi_integration/NP_epithelial_integrated")
+)
 harmony_dir <- file.path(integration_root, "harmony")
 object_file <- file.path(harmony_dir, "seurat_object.qs")
 out_dir <- file.path(harmony_dir, "marker_review")

@@ -12,7 +12,10 @@ script_dir <- dirname(normalizePath(script_file, mustWork = TRUE))
 module_dir <- normalizePath(file.path(script_dir, ".."), mustWork = TRUE)
 project_dir <- normalizePath(file.path(module_dir, ".."), mustWork = TRUE)
 
-integration_root <- file.path(project_dir, "results/epi_integration/NP_epithelial_integrated")
+integration_root <- Sys.getenv(
+  "NP_EPI_INT_ROOT",
+  file.path(project_dir, "results/epi_integration/NP_epithelial_integrated")
+)
 review_dir <- file.path(integration_root, "harmony/marker_review")
 review_object <- file.path(review_dir, "seurat_object_with_review_clusters.qs")
 marker_file <- file.path(project_dir, "epi_annotation/data/NP_epithelial_markers_0725.tsv")

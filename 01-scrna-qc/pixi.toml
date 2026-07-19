@@ -13,6 +13,9 @@ version = "0.1.0"
 [tasks.init]
 cmd = "bash setup-vscode.sh"
 
+[activation]
+scripts = ["scripts/activate-bioc-data.sh"]
+
 [feature.r.dependencies]
 r-base = "4.4.3.*"
 r-languageserver = ">=0.3.17,<0.4"
@@ -21,6 +24,8 @@ r-rann = ">=2.6.2,<3"
 r-ggplot2 = ">=4.0.2,<5"
 r-seurat = "5.4.0.*"
 bioconductor-celda = ">=1.22.0,<2"
+bioconductor-singlecellexperiment = ">=1.28.0,<2"
+bioconductor-summarizedexperiment = ">=1.36.0,<2"
 r-biocmanager = ">=1.30.27,<2"
 bioconductor-genomeinfodb = ">=1.42.0,<2"
 bioconductor-genomeinfodbdata = ">=1.2.13,<2"

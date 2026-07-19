@@ -395,6 +395,67 @@ bash scripts/run_np_program.sh       # 含 cNMF 全流程
 
 ---
 
+## 10. NP_fastq_01 从头复现链（align main5 / 0725）
+
+以 **NP_fastq_01** 为准，用课程式注释 + full/clean 双 Harmony 复现其 main5 结论。输出写入独立目录 `results/repro_np_fastq_01/`，**不覆盖 Track B 定稿**。
+
+### 编排脚本
+
+| 脚本 | 用途 |
+|------|------|
+| `scripts/run_repro_np_fastq_01_from_scratch.sh` | QC → course 注释 → epi → 整合 → 0725 → ECRS |
+| `scripts/run_repro_np_fastq_01_epi_onward.sh` | 从上皮注释起续跑（course pass2 已完成时）|
+| `epi_integration/scripts/bootstrap_milo_augur_deps.sh` | 补 miloR/Augur/SingleCellExperiment 依赖 |
+| `epi_integration/scripts/map_trackb_vs_0725.R` | Track B ↔ 0725 逐 cluster 映射 |
+
+### 环境变量（隔离输出）
+
+```bash
+export NP_EPI_ANN_ROOT=results/repro_np_fastq_01/epi_annotation
+export NP_EPI_INT_ROOT=results/repro_np_fastq_01/epi_integration/NP_epithelial_integrated
+export ECRS_INPUT_MODE=0725
+```
+
+### 与 Track B 主线的关键差异
+
+| 环节 | Track B 主线 | 复现链（对齐 01） |
+|------|--------------|-------------------|
+| 全细胞注释 | auto screen | **course 手动**（`02-annotation/scripts/01-NP_manual_annotation_course.R` + `fill_annotation_from_markers.py`）→ `NP_processed_course` |
+| 上皮注释 | `01-NP_epithelial_manual_annotation.R`（Exclude）| `01-NP_epithelial_manual_annotation_course.R`（Contaminant）|
+| 整合 | 只 drop Exclude/Unknown | **保留 Contaminant，输出 full + clean 两对象** |
+| Harmony | 单一对象 | full/clean 双 Harmony |
+| 命名 | 11 细亚型 | **0725 main5**（Squamous→Suprabasal、Club+Goblet→Secretory）|
+| 细胞数 | 24,104 | **20,698**（= 01）|
+
+### 复现结果（`results/repro_np_fastq_01/.../ecrs_downstream/`）
+
+组成分 log2FC 与 01 方向一致（5/5 中 4 同向）：Suprabasal +1.05、Glandular −2.26、Secretory +0.54、Ciliated −1.57（Basal 符号相反但幅度小）。对比表：`results/repro_np_fastq_01/repro_vs_np_fastq_01_proportion.tsv`。
+
+| 下游 | 与 01 一致性 | 关键值 |
+|------|--------------|--------|
+| miloR DA | ✅ | Glandular mean_logFC −5.95（01 −6.02）、Ciliated −3.21、Suprabasal +0.18 |
+| Augur AUC | ✅ | Glandular 0.96 最高（受扰动最强）|
+| pseudobulk | ✅ | Secretory 1170 DEG > Suprabasal 909 > Basal 290 |
+
+### Track B ↔ 0725 逐 cluster 映射（`mapping_trackB_vs_0725.tsv`）
+
+| Track B 细亚型 | → 0725 main5（主）| 占比 |
+|----------------|-------------------|------|
+| Squamous_metaplastic | **Suprabasal** | 58% |
+| Secretory_Club / Goblet | **Secretory** | 72% / 54% |
+| Glandular | Glandular | 77% |
+| Ciliated | Ciliated | 92% |
+| Basal | Basal | 53% |
+
+**核心洞见**：0725「Suprabasal 扩增」主体来自 **Squamous_metaplastic**（1665 cells），而非 Track B 窄定义 Suprabasal——这正是两套命名 narrative 差异的根源。
+
+### 依赖修复说明
+
+- `GenomeInfoDbData`（SingleCellExperiment 依赖）：bioc.org 下载超时，从 NP_fastq_01 同版本 R 4.4.3 库拷贝（对齐 01 的西湖镜像思路）。
+- `03_Augur.R` bug：`rf_params` 缺 `importance="accuracy"` 导致 "argument is of length zero"，已补全并改用 matrix 接口规避 Seurat5 Assay5 不兼容。
+
+---
+
 ## 9. sc06 路径对照
 
 | sc06 | NP_fastq |

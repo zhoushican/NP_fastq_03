@@ -1,0 +1,176 @@
+cell_type	gene	source
+T_NK	PTPRC	all_细分/step1-celltype_by_markers.R
+T_NK	CD3D	all_细分/step1-celltype_by_markers.R
+T_NK	CD3E	all_细分/step1-celltype_by_markers.R
+T_NK	CD4	all_细分/step1-celltype_by_markers.R
+T_NK	CD8A	all_细分/step1-celltype_by_markers.R
+T_NK	CD2	Control1 top_markers
+T_NK	CD52	Control1 top_markers
+T_NK	CCL5	all_细分/step1-celltype_by_markers.R
+T_NK	TRBC2	all_细分/step1-celltype_by_markers.R
+T_NK	IL7R	NP_known_markers.tsv
+T_NK	NKG7	NP_known_markers.tsv
+T_NK	GNLY	NP_known_markers.tsv
+T_NK	KLRD1	NP_known_markers.tsv
+T_NK	KLRB1	all_细分/step1-celltype_by_markers.R
+T_NK	NCR1	all_细分/step1-celltype_by_markers.R
+T_NK	CTSW	Control1 top_markers
+T_NK	LAIR2	Control1 top_markers
+T_NK	TRDC	Control1 top_markers
+T_NK	KLRF1	Control1 top_markers
+B	CD19	all_细分/step1-celltype_by_markers.R
+B	CD79A	all_细分/step1-celltype_by_markers.R
+B	CD79B	NP_known_markers.tsv
+B	MS4A1	all_细分/step1-celltype_by_markers.R
+B	CD37	NP_known_markers.tsv
+B	HLA-DRA	all_细分/step1-celltype_by_markers.R
+Plasma	IGHG1	all_细分/step1-celltype_by_markers.R
+Plasma	JCHAIN	NP_known_markers.tsv
+Plasma	MZB1	all_细分/step1-celltype_by_markers.R
+Plasma	SDC1	all_细分/step1-celltype_by_markers.R
+Plasma	DERL3	Control1 top_markers
+Plasma	SLAMF7	Control1 top_markers
+Plasma	TNFRSF17	Control1 top_markers
+Myeloid	LYZ	all_细分/step1-celltype_by_markers.R
+Myeloid	CD14	all_细分/step1-celltype_by_markers.R
+Myeloid	CD68	all_细分/step1-celltype_by_markers.R
+Myeloid	CD163	all_细分/step1-celltype_by_markers.R
+Myeloid	S100A8	all_细分/step1-celltype_by_markers.R
+Myeloid	S100A9	all_细分/step1-celltype_by_markers.R
+Myeloid	C1QA	all_细分/step1-celltype_by_markers.R
+Myeloid	C1QB	all_细分/step1-celltype_by_markers.R
+Myeloid	FCGR3A	all_细分/step1-celltype_by_markers.R
+Myeloid	FCER1G	Control1 top_markers
+Myeloid	TYROBP	Control1 top_markers
+Myeloid	AIF1	Control1 top_markers
+Myeloid	CYBB	Control1 top_markers
+Myeloid	MS4A6A	Control1 top_markers
+Myeloid	IL1B	NP_known_markers.tsv
+Myeloid	CD1C	all_细分/step1-celltype_by_markers.R
+Myeloid	CD1E	all_细分/step1-celltype_by_markers.R
+Myeloid	LAMP3	all_细分/step1-celltype_by_markers.R
+Myeloid	IDO1	all_细分/step1-celltype_by_markers.R
+Neutrophil	FCGR3B	Control1 top_markers
+Neutrophil	CSF3R	Control1 top_markers
+Neutrophil	MNDA	Control1 top_markers
+Neutrophil	AQP9	Control1 top_markers
+Neutrophil	CXCR2	Control1 top_markers
+Neutrophil	CD177	Control1 top_markers
+Mast	TPSAB1	all_细分/step1-celltype_by_markers.R
+Mast	TPSB2	all_细分/step1-celltype_by_markers.R
+Mast	CPA3	all_细分/step1-celltype_by_markers.R
+Mast	HPGD	NP_known_markers.tsv
+Mast	ADCYAP1	Control1 top_markers
+Mast	MS4A2	Control1 top_markers
+Fibroblast	COL1A1	NP_known_markers.tsv
+Fibroblast	COL1A2	all_细分/step1-celltype_by_markers.R
+Fibroblast	DCN	all_细分/step1-celltype_by_markers.R
+Fibroblast	LUM	all_细分/step1-celltype_by_markers.R
+Fibroblast	MGP	NP_known_markers.tsv
+Fibroblast	TAGLN	NP_known_markers.tsv
+Fibroblast	CALD1	NP_known_markers.tsv
+Fibroblast	ACTA2	all_细分/step1-celltype_by_markers.R
+Fibroblast	FGF7	NP_known_markers.tsv
+Fibroblast	MME	all_细分/step1-celltype_by_markers.R
+Fibroblast	GSN	all_细分/step1-celltype_by_markers.R
+Fibroblast	SFRP2	Control1 top_markers
+Fibroblast	ITGBL1	Control1 top_markers
+Fibroblast	RGS5	Control1 top_markers
+Fibroblast	MYH11	Control1 top_markers
+Fibroblast	MUSTN1	Control1 top_markers
+Fibroblast	NDUFA4L2	Control1 top_markers
+Fibroblast	MAP1B	Control1 top_markers
+Endothelial	PECAM1	all_细分/step1-celltype_by_markers.R
+Endothelial	VWF	all_细分/step1-celltype_by_markers.R
+Endothelial	CLDN5	all_细分/step1-celltype_by_markers.R
+Endothelial	ACKR1	all_细分/step1-celltype_by_markers.R
+Endothelial	DARC	all_细分/step1-celltype_by_markers.R
+Endothelial	SELE	NP_known_markers.tsv
+Endothelial	SPARCL1	NP_known_markers.tsv
+Endothelial	EMCN	Control1 top_markers
+Endothelial	ADGRL4	Control1 top_markers
+Endothelial	PLVAP	Control1 top_markers
+Endothelial	SOX18	Control1 top_markers
+Endothelial	RAMP3	Control1 top_markers
+Endothelial	SEMA3G	Control1 top_markers
+Endothelial	ADGRF5	Control1 top_markers
+Endothelial	GJA4	Control1 top_markers
+Endothelial	SOX17	Control1 top_markers
+Endothelial	MMRN1	Control1 top_markers
+Endothelial	CCL14	Control1 top_markers
+Endothelial	TLL1	Control1 top_markers
+Cycling	MKI67	all_细分/step1-celltype_by_markers.R
+Cycling	TOP2A	all_细分/step1-celltype_by_markers.R
+Cycling	UBE2C	NP_known_markers.tsv
+Cycling	CDC20	NP_known_markers.tsv
+Cycling	STMN1	NP_known_markers.tsv
+Cycling	TYMS	Control1 top_markers
+Cycling	PBK	Control1 top_markers
+Cycling	NCAPG	Control1 top_markers
+Basal	KRT5	all_细分/step1-celltype_by_markers.R
+Basal	KRT14	NP_known_markers.tsv
+Basal	TP63	all_细分/step1-celltype_by_markers.R
+Basal	KRT15	all_细分/step1-celltype_by_markers.R
+Basal	S100A2	NP_known_markers.tsv
+Basal	SPINK5	Control1 top_markers
+Basal	NPPC	Control1 top_markers
+Basal	COL17A1	Control1 top_markers
+Basal	CNMD	Control1 top_markers
+Suprabasal	KRT4	NP_known_markers.tsv
+Suprabasal	KRT13	NP_known_markers.tsv
+Suprabasal	KRT17	all_细分/step1-celltype_by_markers.R
+Suprabasal	SERPINB3	NP_known_markers.tsv
+Suprabasal	SERPINB4	all_细分/step1-celltype_by_markers.R
+Suprabasal	SERPINB5	Control1 top_markers
+Suprabasal	KRT6A	NP_known_markers.tsv
+Suprabasal	KRT16	NP_known_markers.tsv
+Suprabasal	DAPL1	Control1 top_markers
+Suprabasal	TMPRSS4	Control1 top_markers
+Suprabasal	LY6D	Control1 top_markers
+Suprabasal	PSCA	Control1 top_markers
+Suprabasal	MSLN	Control1 top_markers
+Suprabasal	MUC16	Control1 top_markers
+Secretory_Goblet	SCGB1A1	all_细分/step1-celltype_by_markers.R
+Secretory_Goblet	SCGB3A1	NP_known_markers.tsv
+Secretory_Goblet	MUC5AC	all_细分/step1-celltype_by_markers.R
+Secretory_Goblet	MUC5B	Control1 top_markers
+Secretory_Goblet	TFF3	NP_known_markers.tsv
+Secretory_Goblet	CST1	NP_known_markers.tsv
+Secretory_Goblet	DHRS9	Control1 top_markers
+Secretory_Goblet	CAPN13	Control1 top_markers
+Secretory_Goblet	IGFBP3	Control1 top_markers
+Glandular_Serous	LTF	all_细分/step1-celltype_by_markers.R
+Glandular_Serous	LYZ	NP_known_markers.tsv
+Glandular_Serous	STATH	NP_known_markers.tsv
+Glandular_Serous	ZG16B	all_细分/top10_marker_genes.csv
+Glandular_Serous	MUC7	NP_known_markers.tsv
+Glandular_Serous	S100A1	Control1 top_markers
+Glandular_Serous	TCN1	Control1 top_markers
+Glandular_Serous	ODAM	Control1 top_markers
+Glandular_Serous	AZGP1	Control1 top_markers
+Glandular_Serous	PPP1R1B	Control1 top_markers
+Glandular_Serous	F5	Control1 top_markers
+Glandular_Serous	CCL28	Control1 top_markers
+Epithelial	EPCAM	all_细分/step1-celltype_by_markers.R
+Epithelial	KRT8	all_细分/step1-celltype_by_markers.R
+Epithelial	KRT18	NP_known_markers.tsv
+Epithelial	KRT19	all_细分/step1-celltype_by_markers.R
+Epithelial	KRT7	NP_known_markers.tsv
+Epithelial	CLDN4	NP_known_markers.tsv
+Ciliated	FOXJ1	all_细分/step1-celltype_by_markers.R
+Ciliated	TPPP3	all_细分/step1-celltype_by_markers.R
+Ciliated	PIFO	NP_known_markers.tsv
+Ciliated	CAPS	all_细分/top10_marker_genes.csv
+Ciliated	C20orf85	all_细分/step1-celltype_by_markers.R
+Ciliated	C9orf24	NP_known_markers.tsv
+Ciliated	C9orf135	Control1 top_markers
+Ciliated	ROPN1L	Control1 top_markers
+Ciliated	EFCAB1	Control1 top_markers
+Ciliated	FAM81B	Control1 top_markers
+Ionocyte	FOXI1	all_细分/step1-celltype_by_markers.R
+Ionocyte	CFTR	all_细分/step1-celltype_by_markers.R
+Ionocyte	ASCL3	all_细分/step1-celltype_by_markers.R
+Tuft	POU2F3	NP_known_markers.tsv
+Tuft	DCLK1	all_细分/step1-celltype_by_markers.R
+Tuft	RGS13	all_细分/step1-celltype_by_markers.R
+Tuft	LRMP	all_细分/step1-celltype_by_markers.R

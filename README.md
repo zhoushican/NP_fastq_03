@@ -78,6 +78,7 @@ NP_fastq/
 | GRN | ✅ 轨 A epi_main | `results/grn/np_epi_main_pyscenic/`、`results/grn/np_epi_main_*_after_pyscenic/` |
 | cNMF / pathway | ✅ 轨 A epi_main | `results/epithelial_program/` |
 | 组成 / miloR / Augur-like / pseudobulk | ✅ 轨 A epi_main | `results/epithelial_da/` |
+| **NP_fastq_01 从头复现**（course→0725 main5）| ✅ | `results/repro_np_fastq_01/`（Harmony 20,698；miloR/Augur/pseudobulk 与 01 同向）|
 
 ### 双轨上皮（简要）
 
@@ -134,6 +135,15 @@ epi <- qs::qread("results/annotation/harmony_epithelial/cluster_annotation/np_ha
 ```r
 epi_b <- qs::qread("results/epi_integration/NP_epithelial_integrated/harmony/seurat_object.qs")
 # epithelial_subtype
+```
+
+**NP_fastq_01 复现对象（0725 main5）：**
+
+```r
+# 复现 01：course 注释 + full/clean 双 Harmony（20,698 cells），不覆盖 Track B 定稿
+bash scripts/run_repro_np_fastq_01_from_scratch.sh
+epi_0725 <- qs::qread("results/repro_np_fastq_01/epi_integration/NP_epithelial_integrated/harmony/marker_naming_0725/seurat_object_0725_marker_named.qs")
+# epithelial_subtype_0725
 ```
 
 ---

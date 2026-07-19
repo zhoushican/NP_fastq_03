@@ -35,6 +35,7 @@
 | 04-grn | Track B 上皮 pySCENIC + 二分组/三分组下游 |
 | 05-from-pathway-to-program | Track B 上皮 cNMF + PROGENy |
 | 06-epithelial-da | ✅ 组成 / miloR / Augur-like / pseudobulk |
+| **NP_fastq_01 从头复现** | ✅ course→0725 main5；miloR/Augur/pseudobulk 与 01 同向 |
 
 ### 定稿对象路径（优先使用）
 
@@ -57,6 +58,19 @@ results/epi_integration/NP_epithelial_integrated/harmony/seurat_object.qs
 ```
 
 Metadata 列：`epithelial_subtype`
+
+**NP_fastq_01 复现（0725 main5，独立目录，勿覆盖以上定稿）：**
+
+```text
+results/repro_np_fastq_01/epi_integration/NP_epithelial_integrated/harmony/marker_naming_0725/seurat_object_0725_marker_named.qs
+results/repro_np_fastq_01/.../ecrs_downstream/{proportion,miloR_DA_results,Augur_results,pseudo_bulk_by_celltype}/
+results/repro_np_fastq_01/repro_vs_np_fastq_01_proportion.tsv
+results/repro_np_fastq_01/mapping_trackB_vs_0725.tsv
+```
+
+Metadata 列：`epithelial_subtype_0725`（Squamous→Suprabasal、Club+Goblet→Secretory）。
+编排：`scripts/run_repro_np_fastq_01_from_scratch.sh`；依赖修复：`epi_integration/scripts/bootstrap_milo_augur_deps.sh`。
+环境变量：`NP_EPI_ANN_ROOT` / `NP_EPI_INT_ROOT` / `ECRS_INPUT_MODE=0725`。
 
 ---
 
@@ -171,6 +185,9 @@ Plasma: MZB1, CD79A, IGHG1, JCHAIN
 | 轨 B 批量注释 | `epi_annotation/scripts/run_epithelial_batch.sh` |
 | GRN / cNMF | 默认使用轨 A `epi_main`；历史标签需先查 `metadata/historical_epithelial_label_map.tsv` |
 | 旧分析对照 | 读 `docs/analysis_version_audit.md`；旧对象只作假说来源，不覆盖当前定稿 |
+| 复现 NP_fastq_01 | `bash scripts/run_repro_np_fastq_01_from_scratch.sh`；设 `NP_EPI_*_ROOT` 指向 `results/repro_np_fastq_01/` |
+| miloR/Augur 缺依赖 | `bash epi_integration/scripts/bootstrap_milo_augur_deps.sh`（从 01 同版本库拷贝）|
+| 大 qs 读取卡死 | 单次只加载一个对象、取 meta 后 `rm+gc`；参考 `map_trackb_vs_0725.R` |
 | 仅解释流程 | 读 `workflow.md`，**不修改文件** |
 
 ---
