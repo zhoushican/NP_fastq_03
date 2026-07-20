@@ -8,6 +8,7 @@ suppressPackageStartupMessages({
   library(tidyr)
   library(magrittr)
   library(ggrepel)
+  library(qs)
 })
 
 setwd("scripts")
@@ -25,7 +26,22 @@ if (!file.exists(usage_file)) {
   stop("Missing ", usage_file, ". Run scripts/01-run_cNMF_np.py first.")
 }
 
-seu <- load_np_epi_program_seurat(cfg)
+ref_qs <- file.path(input_dir, "seurat_reference.qs")
+if (file.exists(ref_qs)) {
+  message("Loading exported reference: ", ref_qs)
+  seu <- qs::qread(ref_qs)
+} else {
+  seu <- load_np_epi_program_seurat(cfg)
+}
+if (!"group" %in% colnames(seu@meta.data) || !"celltype" %in% colnames(seu@meta.data)) {
+  ## attach group/celltype without changing the cell set
+  tmp <- load_np_epi_program_seurat(cfg, balance = FALSE)
+  common0 <- intersect(colnames(seu), colnames(tmp))
+  seu <- seu[, common0]
+  seu$group <- tmp$group[common0]
+  seu$celltype <- tmp$celltype[common0]
+  seu$sample <- tmp$sample[common0]
+}
 
 usage <- read.csv(usage_file, header = TRUE, row.names = 1, check.names = FALSE)
 spectra_tpm <- read.csv(spectra_file, header = TRUE, row.names = 1, check.names = FALSE)
@@ -81,43 +97,65 @@ ggsave(
   bg = "white"
 )
 
-vd_res <- VarDecompose(
-  usage,
-  seu@meta.data,
-  vd.vars = c("group", "celltype"),
-  cores = 1
+## lineage scopes have a single parent — drop celltype from mixed model
+n_ct <- length(unique(as.character(seu$celltype)))
+vd_vars <- if (n_ct >= 2L) c("group", "celltype") else "group"
+vd_res <- tryCatch(
+  VarDecompose(usage, seu@meta.data, vd.vars = vd_vars, cores = 1),
+  error = function(e) {
+    message("VarDecompose skipped: ", conditionMessage(e))
+    NULL
+  }
 )
-write.table(vd_res, file.path(cnmf_dir, "variance_decomposition.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
-
-p_vd <- ggplot(vd_res, aes(x = group, y = celltype)) +
-  geom_point(size = 2, shape = 21, fill = "lightblue", color = "black") +
-  geom_text_repel(aes(label = gene), size = 3, max.overlaps = 15) +
-  theme_linedraw() +
-  labs(
-    x = "Fraction of Variance Explained by Group (np_endotype)",
-    y = "Fraction of Variance Explained by Cell Type"
-  )
-ggsave(file.path(cnmf_dir, "variance_decomposition.png"), p_vd, width = 5, height = 5, dpi = 300)
+if (!is.null(vd_res)) {
+  write.table(vd_res, file.path(cnmf_dir, "variance_decomposition.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+  if (all(c("group", "celltype") %in% colnames(vd_res))) {
+    p_vd <- ggplot(vd_res, aes(x = group, y = celltype)) +
+      geom_point(size = 2, shape = 21, fill = "lightblue", color = "black") +
+      geom_text_repel(aes(label = gene), size = 3, max.overlaps = 15) +
+      theme_linedraw() +
+      labs(
+        x = "Fraction of Variance Explained by Group (np_endotype)",
+        y = "Fraction of Variance Explained by Cell Type"
+      )
+    ggsave(file.path(cnmf_dir, "variance_decomposition.png"), p_vd, width = 5, height = 5, dpi = 300)
+  } else if ("group" %in% colnames(vd_res)) {
+    p_vd <- ggplot(vd_res, aes(x = reorder(gene, group), y = group)) +
+      geom_col(fill = "steelblue") +
+      coord_flip() +
+      theme_bw(base_size = 10) +
+      labs(x = "Program", y = "Fraction of variance explained by group")
+    ggsave(file.path(cnmf_dir, "variance_decomposition.png"), p_vd, width = 6, height = 5, dpi = 300)
+  }
+}
 
 meta <- data.frame(
   celltype = seu$celltype,
   group = seu$group,
   row.names = colnames(seu)
 )
-p_hm <- plot_group_celltype_heatmap(
-  as.matrix(usage),
-  meta,
-  value_name = "usage",
-  facet_ncol = min(4L, length(unique(meta$celltype)))
+p_hm <- tryCatch(
+  plot_group_celltype_heatmap(
+    as.matrix(usage),
+    meta,
+    value_name = "usage",
+    facet_ncol = min(4L, max(1L, length(unique(meta$celltype))))
+  ),
+  error = function(e) {
+    message("Heatmap skipped: ", conditionMessage(e))
+    NULL
+  }
 )
-ggsave(
-  file.path(cnmf_dir, "cnmf_usage_heatmap_group_celltype.png"),
-  p_hm,
-  width = 14,
-  height = 5,
-  dpi = 300,
-  bg = "white"
-)
+if (!is.null(p_hm)) {
+  ggsave(
+    file.path(cnmf_dir, "cnmf_usage_heatmap_group_celltype.png"),
+    p_hm,
+    width = 14,
+    height = 5,
+    dpi = 300,
+    bg = "white"
+  )
+}
 
 qs::qsave(list(seu = seu, usage = usage, vd_res = vd_res), file.path(cnmf_dir, "interpret_part1.qs"))
 cat("Done: interpret cNMF part1 ->", cnmf_dir, "\n")

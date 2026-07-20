@@ -1,4 +1,4 @@
-"""Run cNMF on NP epithelial_keep (exported by 00-export_for_cnmf.R)."""
+"""Run cNMF on NP v3-main5 export (from 00-export_for_cnmf.R)."""
 
 from __future__ import annotations
 
@@ -11,8 +11,22 @@ from cnmf import cNMF
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = ROOT.parent
-INPUT_DIR = PROJECT_ROOT / "results" / "epithelial_program" / "cnmf_input"
-OUTPUT_DIR = PROJECT_ROOT / "results" / "epithelial_program" / "cnmf"
+
+# Prefer explicit NP_EPI_PROGRAM_OUT (points at .../global or .../lineage_*),
+# else NP_PROGRAM_DIRNAME under results/.
+PROGRAM_OUT = os.environ.get("NP_EPI_PROGRAM_OUT", "")
+if PROGRAM_OUT:
+    BASE = Path(PROGRAM_OUT)
+    if not BASE.is_absolute():
+        BASE = (ROOT / PROGRAM_OUT).resolve()
+else:
+    PROGRAM_DIRNAME = os.environ.get(
+        "NP_PROGRAM_DIRNAME", "epithelial_program_v3_main5_v1/global"
+    )
+    BASE = PROJECT_ROOT / "results" / PROGRAM_DIRNAME
+
+INPUT_DIR = BASE / "cnmf_input"
+OUTPUT_DIR = BASE / "cnmf"
 H5AD = INPUT_DIR / "epithelial_keep.h5ad"
 
 CNMF_K = int(os.environ.get("CNMF_K", "16"))
@@ -65,10 +79,29 @@ def main() -> None:
         density_threshold=DENSITY,
     )
 
+    # Keep anonymous P1..PK labels until biological interpretation
+    usage.columns = [f"P{i}" for i in range(1, usage.shape[1] + 1)]
+    spectra_scores.columns = usage.columns
+    spectra_tpm.columns = usage.columns
+    if hasattr(top_genes, "columns"):
+        top_genes.columns = usage.columns
+
     usage.to_csv(OUTPUT_DIR / "usage.csv")
     spectra_scores.to_csv(OUTPUT_DIR / "spectra_scores.csv")
     spectra_tpm.to_csv(OUTPUT_DIR / "spectra_tpm.csv")
     top_genes.to_csv(OUTPUT_DIR / "top_genes.csv")
+
+    with open(OUTPUT_DIR / "CNMF_RUN_INFO.txt", "w", encoding="utf-8") as fh:
+        fh.write(f"base={BASE}\n")
+        fh.write(f"k={CNMF_K}\n")
+        fh.write(f"components={COMPONENTS}\n")
+        fh.write(f"n_iter={N_ITER}\n")
+        fh.write(f"workers={WORKERS}\n")
+        fh.write(f"highvar={HIGHVAR}\n")
+        fh.write(f"density={DENSITY}\n")
+        fh.write(f"n_cells={adata.n_obs}\n")
+        fh.write(f"n_genes={adata.n_vars}\n")
+        fh.write("program_labels=P1..Pk (pre-interpretation)\n")
 
     print("cNMF finished.")
     print("K:", CNMF_K)

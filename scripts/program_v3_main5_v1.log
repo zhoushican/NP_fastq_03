@@ -1,0 +1,309 @@
+[2026-07-19T23:17:07+08:00] start program v3_main5_v1
+input: /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs
+
+========== SCOPE global ==========
+out=/home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global parents=Basal,Suprabasal,Secretory,Ciliated,Glandular balance=true K=16
+Balanced sample×parent: kept 13453/32997 (max 400 per stratum)
+NULL
+Exported cNMF input to: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global/cnmf_input 
+  cells: 13453  genes: 29496 
+  scope: global  balanced: TRUE 
+[Worker 6]. Starting task 6.
+[Worker 6]. Starting task 14.
+[Worker 6]. Starting task 22.
+[Worker 6]. Starting task 30.
+[Worker 6]. Starting task 38.
+[Worker 6]. Starting task 46.
+[Worker 6]. Starting task 54.
+[Worker 6]. Starting task 62.
+[Worker 6]. Starting task 70.
+[Worker 6]. Starting task 78.
+[Worker 6]. Starting task 86.
+[Worker 6]. Starting task 94.
+[Worker 6]. Starting task 102.
+[Worker 6]. Starting task 110.
+[Worker 6]. Starting task 118.
+[Worker 6]. Starting task 126.
+[Worker 6]. Starting task 134.
+[Worker 1]. Starting task 1.
+[Worker 1]. Starting task 9.
+[Worker 1]. Starting task 17.
+[Worker 1]. Starting task 25.
+[Worker 1]. Starting task 33.
+[Worker 1]. Starting task 41.
+[Worker 1]. Starting task 49.
+[Worker 1]. Starting task 57.
+[Worker 1]. Starting task 65.
+[Worker 1]. Starting task 73.
+[Worker 1]. Starting task 81.
+[Worker 1]. Starting task 89.
+[Worker 1]. Starting task 97.
+[Worker 1]. Starting task 105.
+[Worker 1]. Starting task 113.
+[Worker 1]. Starting task 121.
+[Worker 1]. Starting task 129.
+[Worker 1]. Starting task 137.
+[Worker 0]. Starting task 0.
+[Worker 0]. Starting task 8.
+[Worker 0]. Starting task 16.
+[Worker 0]. Starting task 24.
+[Worker 0]. Starting task 32.
+[Worker 0]. Starting task 40.
+[Worker 0]. Starting task 48.
+[Worker 0]. Starting task 56.
+[Worker 0]. Starting task 64.
+[Worker 0]. Starting task 72.
+[Worker 0]. Starting task 80.
+[Worker 0]. Starting task 88.
+[Worker 0]. Starting task 96.
+[Worker 0]. Starting task 104.
+[Worker 0]. Starting task 112.
+[Worker 0]. Starting task 120.
+[Worker 0]. Starting task 128.
+[Worker 0]. Starting task 136.
+[Worker 7]. Starting task 7.
+[Worker 7]. Starting task 15.
+[Worker 7]. Starting task 23.
+[Worker 7]. Starting task 31.
+[Worker 7]. Starting task 39.
+[Worker 7]. Starting task 47.
+[Worker 7]. Starting task 55.
+[Worker 7]. Starting task 63.
+[Worker 7]. Starting task 71.
+[Worker 7]. Starting task 79.
+[Worker 7]. Starting task 87.
+[Worker 7]. Starting task 95.
+[Worker 7]. Starting task 103.
+[Worker 7]. Starting task 111.
+[Worker 7]. Starting task 119.
+[Worker 7]. Starting task 127.
+[Worker 7]. Starting task 135.
+[Worker 2]. Starting task 2.
+[Worker 2]. Starting task 10.
+[Worker 2]. Starting task 18.
+[Worker 2]. Starting task 26.
+[Worker 2]. Starting task 34.
+[Worker 2]. Starting task 42.
+[Worker 2]. Starting task 50.
+[Worker 2]. Starting task 58.
+[Worker 2]. Starting task 66.
+[Worker 2]. Starting task 74.
+[Worker 2]. Starting task 82.
+[Worker 2]. Starting task 90.
+[Worker 2]. Starting task 98.
+[Worker 2]. Starting task 106.
+[Worker 2]. Starting task 114.
+[Worker 2]. Starting task 122.
+[Worker 2]. Starting task 130.
+[Worker 2]. Starting task 138.
+[Worker 5]. Starting task 5.
+[Worker 5]. Starting task 13.
+[Worker 5]. Starting task 21.
+[Worker 5]. Starting task 29.
+[Worker 5]. Starting task 37.
+[Worker 5]. Starting task 45.
+[Worker 5]. Starting task 53.
+[Worker 5]. Starting task 61.
+[Worker 5]. Starting task 69.
+[Worker 5]. Starting task 77.
+[Worker 5]. Starting task 85.
+[Worker 5]. Starting task 93.
+[Worker 5]. Starting task 101.
+[Worker 5]. Starting task 109.
+[Worker 5]. Starting task 117.
+[Worker 5]. Starting task 125.
+[Worker 5]. Starting task 133.
+[Worker 4]. Starting task 4.
+[Worker 4]. Starting task 12.
+[Worker 4]. Starting task 20.
+[Worker 4]. Starting task 28.
+[Worker 4]. Starting task 36.
+[Worker 4]. Starting task 44.
+[Worker 4]. Starting task 52.
+[Worker 4]. Starting task 60.
+[Worker 4]. Starting task 68.
+[Worker 4]. Starting task 76.
+[Worker 4]. Starting task 84.
+[Worker 4]. Starting task 92.
+[Worker 4]. Starting task 100.
+[Worker 4]. Starting task 108.
+[Worker 4]. Starting task 116.
+[Worker 4]. Starting task 124.
+[Worker 4]. Starting task 132.
+[Worker 3]. Starting task 3.
+[Worker 3]. Starting task 11.
+[Worker 3]. Starting task 19.
+[Worker 3]. Starting task 27.
+[Worker 3]. Starting task 35.
+[Worker 3]. Starting task 43.
+[Worker 3]. Starting task 51.
+[Worker 3]. Starting task 59.
+[Worker 3]. Starting task 67.
+[Worker 3]. Starting task 75.
+[Worker 3]. Starting task 83.
+[Worker 3]. Starting task 91.
+[Worker 3]. Starting task 99.
+[Worker 3]. Starting task 107.
+[Worker 3]. Starting task 115.
+[Worker 3]. Starting task 123.
+[Worker 3]. Starting task 131.
+[Worker 3]. Starting task 139.
+/home/zsc/projects/NP_fastq_03/05-from-pathway-to-program/.pixi/envs/cnmf/lib/python3.14/functools.py:982: UserWarning: Received a view of an AnnData. Making a copy.
+  return dispatch(args[0].__class__)(*args, **kw)
+Combining factorizations for k=8.
+Combining factorizations for k=10.
+Combining factorizations for k=12.
+Combining factorizations for k=14.
+Combining factorizations for k=16.
+Combining factorizations for k=18.
+Combining factorizations for k=20.
+cNMF finished.
+K: 16
+usage: (13453, 16)
+spectra_scores: (29496, 16)
+top_genes: (100, 16)
+output: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global/cnmf
+Loading exported reference: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global/cnmf_input/seurat_reference.qs
+Fontconfig warning: using without calling FcInit()
+Done: interpret cNMF part1 -> /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global/cnmf 
+Scale for y is already present.
+Adding another scale for y, which will replace the existing scale.
+Warning message:
+`aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette("ggplot2-in-packages")` for more information.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
+Fontconfig warning: using without calling FcInit()
+
+Done: interpret cNMF part2 -> /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/global/cnmf 
+
+========== SCOPE lineage_Basal ==========
+out=/home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/lineage_Basal parents=Basal balance=true K=10
+Filtering parents [Basal]: 5093/32997
+Balanced sample×parent: kept 4210/5093 (max 800 per stratum)
+NULL
+Exported cNMF input to: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/lineage_Basal/cnmf_input 
+  cells: 4210  genes: 29496 
+  scope: lineage_Basal  balanced: TRUE 
+[Worker 0]. Starting task 0.
+[Worker 0]. Starting task 8.
+[Worker 0]. Starting task 16.
+[Worker 0]. Starting task 24.
+[Worker 0]. Starting task 32.
+[Worker 0]. Starting task 40.
+[Worker 0]. Starting task 48.
+[Worker 0]. Starting task 56.
+[Worker 0]. Starting task 64.
+[Worker 0]. Starting task 72.
+[Worker 0]. Starting task 80.
+[Worker 0]. Starting task 88.
+[Worker 0]. Starting task 96.
+[Worker 1]. Starting task 1.
+[Worker 1]. Starting task 9.
+[Worker 1]. Starting task 17.
+[Worker 1]. Starting task 25.
+[Worker 1]. Starting task 33.
+[Worker 1]. Starting task 41.
+[Worker 1]. Starting task 49.
+[Worker 1]. Starting task 57.
+[Worker 1]. Starting task 65.
+[Worker 1]. Starting task 73.
+[Worker 1]. Starting task 81.
+[Worker 1]. Starting task 89.
+[Worker 1]. Starting task 97.
+[Worker 4]. Starting task 4.
+[Worker 4]. Starting task 12.
+[Worker 4]. Starting task 20.
+[Worker 4]. Starting task 28.
+[Worker 4]. Starting task 36.
+[Worker 4]. Starting task 44.
+[Worker 4]. Starting task 52.
+[Worker 4]. Starting task 60.
+[Worker 4]. Starting task 68.
+[Worker 4]. Starting task 76.
+[Worker 4]. Starting task 84.
+[Worker 4]. Starting task 92.
+[Worker 3]. Starting task 3.
+[Worker 3]. Starting task 11.
+[Worker 3]. Starting task 19.
+[Worker 3]. Starting task 27.
+[Worker 3]. Starting task 35.
+[Worker 3]. Starting task 43.
+[Worker 3]. Starting task 51.
+[Worker 3]. Starting task 59.
+[Worker 3]. Starting task 67.
+[Worker 3]. Starting task 75.
+[Worker 3]. Starting task 83.
+[Worker 3]. Starting task 91.
+[Worker 3]. Starting task 99.
+[Worker 2]. Starting task 2.
+[Worker 2]. Starting task 10.
+[Worker 2]. Starting task 18.
+[Worker 2]. Starting task 26.
+[Worker 2]. Starting task 34.
+[Worker 2]. Starting task 42.
+[Worker 2]. Starting task 50.
+[Worker 2]. Starting task 58.
+[Worker 2]. Starting task 66.
+[Worker 2]. Starting task 74.
+[Worker 2]. Starting task 82.
+[Worker 2]. Starting task 90.
+[Worker 2]. Starting task 98.
+[Worker 7]. Starting task 7.
+[Worker 7]. Starting task 15.
+[Worker 7]. Starting task 23.
+[Worker 7]. Starting task 31.
+[Worker 7]. Starting task 39.
+[Worker 7]. Starting task 47.
+[Worker 7]. Starting task 55.
+[Worker 7]. Starting task 63.
+[Worker 7]. Starting task 71.
+[Worker 7]. Starting task 79.
+[Worker 7]. Starting task 87.
+[Worker 7]. Starting task 95.
+[Worker 5]. Starting task 5.
+[Worker 5]. Starting task 13.
+[Worker 5]. Starting task 21.
+[Worker 5]. Starting task 29.
+[Worker 5]. Starting task 37.
+[Worker 5]. Starting task 45.
+[Worker 5]. Starting task 53.
+[Worker 5]. Starting task 61.
+[Worker 5]. Starting task 69.
+[Worker 5]. Starting task 77.
+[Worker 5]. Starting task 85.
+[Worker 5]. Starting task 93.
+[Worker 6]. Starting task 6.
+[Worker 6]. Starting task 14.
+[Worker 6]. Starting task 22.
+[Worker 6]. Starting task 30.
+[Worker 6]. Starting task 38.
+[Worker 6]. Starting task 46.
+[Worker 6]. Starting task 54.
+[Worker 6]. Starting task 62.
+[Worker 6]. Starting task 70.
+[Worker 6]. Starting task 78.
+[Worker 6]. Starting task 86.
+[Worker 6]. Starting task 94.
+/home/zsc/projects/NP_fastq_03/05-from-pathway-to-program/.pixi/envs/cnmf/lib/python3.14/functools.py:982: UserWarning: Received a view of an AnnData. Making a copy.
+  return dispatch(args[0].__class__)(*args, **kw)
+Combining factorizations for k=6.
+Combining factorizations for k=8.
+Combining factorizations for k=10.
+Combining factorizations for k=12.
+Combining factorizations for k=14.
+cNMF finished.
+K: 10
+usage: (4210, 10)
+spectra_scores: (29496, 10)
+top_genes: (100, 10)
+output: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/lineage_Basal/cnmf
+Loading exported reference: /home/zsc/projects/NP_fastq_03/results/epithelial_program_v3_main5_v1/lineage_Basal/cnmf_input/seurat_reference.qs
+Fontconfig warning: using without calling FcInit()
+<simpleError: grouping factors must have > 1 sampled level>
+Error in VarDecompose(usage, seu@meta.data, vd.vars = c("group", "celltype"),  : 
+  object 'res.tmp' not found
+Calls: VarDecompose -> do.call -> <Anonymous> -> lapply -> FUN
+Execution halted

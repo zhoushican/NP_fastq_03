@@ -34,7 +34,7 @@ input_mat <- LayerData(seu, layer = "counts")
 umi <- Matrix::colSums(input_mat)
 scaled_counts <- Matrix::t(Matrix::t(input_mat) / umi) * stats::median(umi)
 
-vis <- Vision(scaled_counts, signatures = gmt_file)
+vis <- VISION(scaled_counts, signatures = gmt_file)
 options(mc.cores = min(8L, parallel::detectCores()))
 vis <- calcSignatureScores(vis)
 sig_scores <- t(vis@SigScores)
