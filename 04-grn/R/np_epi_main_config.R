@@ -6,6 +6,7 @@
 resolve_np_epi_variant <- function() {
   v <- Sys.getenv("NP_EPI_VARIANT", unset = NA)
   if (is.na(v) || v == "main5_v1") return("main5_v1")
+  if (v == "main5_v1_local") return("main5_v1_local")
   if (identical(v, "")) return("")
   if (v %in% c("5ct", "main5")) return("main5_v1")
   v
@@ -20,8 +21,8 @@ np_epi_main_config <- function() {
   variant <- resolve_np_epi_variant()
   tag <- np_epi_variant_tag()
   clean_dir <- "../../results/epi_integration/course_consistent_82409_v3/harmony"
-  input_qs <- if (variant == "main5_v1") {
-    file.path(clean_dir, "seurat_object_clean_main5_v1.qs")
+  input_qs <- if (variant %in% c("main5_v1", "main5_v1_local")) {
+    file.path(clean_dir, paste0("seurat_object_clean_", variant, ".qs"))
   } else if (nzchar(variant)) {
     file.path(clean_dir, paste0("seurat_object_clean_", variant, ".qs"))
   } else {

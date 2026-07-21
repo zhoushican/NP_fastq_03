@@ -9,7 +9,7 @@ MOD="${REPO}/05-from-pathway-to-program"
 cd "$MOD"
 
 VARIANT="${NP_EPI_PROGRAM_VARIANT:-v3_main5_v1}"
-INPUT_REL="../../results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs"
+INPUT_REL="${NP_EPI_PROGRAM_INPUT:-../../results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs}"
 ROOT_OUT="${REPO}/results/epithelial_program_${VARIANT}"
 LOG="${REPO}/scripts/program_${VARIANT}.log"
 
@@ -63,7 +63,7 @@ run_pathway_full() {
 mkdir -p "$ROOT_OUT"
 {
   echo "[$(date -Iseconds)] start program ${VARIANT}"
-  echo "input: ${REPO}/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs"
+  echo "input: ${REPO}/${INPUT_REL#../../}"
 
   # 1) global shared programs (balanced sample×parent)
   run_scope "global" \
@@ -80,7 +80,7 @@ mkdir -p "$ROOT_OUT"
 
   cat > "${ROOT_OUT}/RUN_INFO.txt" <<EOF
 branch: ${VARIANT}
-input: results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs
+input: ${INPUT_REL#../../}
 scopes: global, lineage_Basal, lineage_Suprabasal, lineage_Secretory, pathway_full
 global: sample×parent balanced (max 400/stratum), K=16, programs labeled P1..Pk
 lineage: Basal/Suprabasal/Secretory, max 800/sample, K=10

@@ -1,0 +1,256 @@
+[2026-07-21T22:41:58+08:00] start local v3-main5 line (step=da)
+[2026-07-21T22:41:58+08:00] start local v3-main5 line (step=da)
+========== Build main5_v1_local from local epi_integration ==========
+========== Build main5_v1_local from local epi_integration ==========
+Loaded: /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean.qs
+Loaded: /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean.qs
+  ncol=37357
+  ncol=37357
+Keeping 36941/37357 cells across parents: Basal, Suprabasal, Secretory, Ciliated, Glandular
+Keeping 36941/37357 cells across parents: Basal, Suprabasal, Secretory, Ciliated, Glandular
+[1] TRUE
+[1] TRUE
+Saved main5 snapshot -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1_local.qs
+Saved main5 snapshot -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1_local.qs
+Manifest/audit -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/main5_v1_local
+Manifest/audit -> /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/main5_v1_local
+
+     Basal Suprabasal 
+     Basal Suprabasal  Secretory  Glandular   Ciliated   Ionocyte       Tuft 
+     13502       8743       8148       3610       2938          0          0 
+ Secretory  Glandular   Ciliated   Ionocyte       Tuft 
+     13502       8743       8148       3610       2938          0          0 
+OK: /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1_local.qs
+OK: /home/zsc/projects/NP_fastq_03/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1_local.qs
+========== 06-epithelial-da (v3_main5_v1_local) ==========
+========== 06-epithelial-da (v3_main5_v1_local) ==========
+
+========== epi_da 01 proportion ==========
+
+========== epi_da 01 proportion ==========
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/proportion
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/proportion
+
+
+========== epi_da 02 miloR ==========
+========== epi_da 02 miloR ==========
+Sample distribution:
+Sample distribution:
+          
+           Control1 Control2 Control3   NP1   NP2   NP3   NP4   NP5   NP6
+  control      3029     7019     3009     0     0     0     0     0     0
+  nECRSwNP        0        0        0     0     0  5540     0  2645  1430
+  ECRSwNP           
+           Control1 Control2 Control3   NP1   NP2   NP3   NP4   NP5   NP6
+  control      3029     7019     3009     0     0     0     0     0     0
+  nECRSwNP        0        0        0     0     0  5540     0  2645  1430
+  ECRSwNP         0        0        0  2322 10981     0   966     0     0
+        0        0        0  2322 10981     0   966     0     0
+Warning messages:
+1: Layer ‘data’ is empty 
+2: Layer ‘scale.data’ is empty 
+Warning messages:
+1: Layer ‘data’ is empty 
+2: Layer ‘scale.data’ is empty 
+Constructing kNN graph with k:30
+Constructing kNN graph with k:30
+Checking valid object
+Checking valid object
+Running refined sampling with graph
+Running refined sampling with graph
+Checking meta.data validity
+Checking meta.data validity
+Counting cells in neighbourhoods
+Counting cells in neighbourhoods
+'as(<dgTMatrix>, "dgCMatrix")' is deprecated.
+Use 'as(., "CsparseMatrix")' instead.
+See help("Deprecated") and help("Matrix-deprecated").
+'as(<dgTMatrix>, "dgCMatrix")' is deprecated.
+Use 'as(., "CsparseMatrix")' instead.
+See help("Deprecated") and help("Matrix-deprecated").
+
+=== miloR: ECRSwNP_vs_control ===
+
+=== miloR: ECRSwNP_vs_control ===
+Using TMM normalisation
+Using TMM normalisation
+Running with model contrasts
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+Converting celltype to factor...
+  Valid neighborhoods: 2726; significant: 841
+  Valid neighborhoods: 2726; significant: 841
+Converting group_by to factor...
+Converting group_by to factor...
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+Adding nhood effect sizes to neighbourhood graph attributes
+Adding nhood effect sizes to neighbourhood graph attributes
+
+=== miloR: nECRSwNP_vs_control ===
+
+=== miloR: nECRSwNP_vs_control ===
+Using TMM normalisation
+Using TMM normalisation
+Running with model contrasts
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+Converting celltype to factor...
+  Valid neighborhoods: 2726; significant: 468
+  Valid neighborhoods: 2726; significant: 468
+Converting group_by to factor...
+Converting group_by to factor...
+Adding nhood effect sizes to neighbourhood graph attributes
+Adding nhood effect sizes to neighbourhood graph attributes
+
+=== miloR: ECRSwNP_vs_nECRSwNP ===
+
+=== miloR: ECRSwNP_vs_nECRSwNP ===
+Using TMM normalisation
+Using TMM normalisation
+Running with model contrasts
+Running with model contrasts
+Performing spatial FDR correction with k-distance weighting
+Performing spatial FDR correction with k-distance weighting
+Converting celltype to factor...
+Converting celltype to factor...
+  Valid neighborhoods: 2726; significant: 7
+  Valid neighborhoods: 2726; significant: 7
+Converting group_by to factor...
+Converting group_by to factor...
+Adding nhood effect sizes to neighbourhood graph attributes
+Adding nhood effect sizes to neighbourhood graph attributes
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/miloR
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/miloR
+
+
+========== epi_da 03 Augur ==========
+========== epi_da 03 Augur ==========
+Augur subsampled to 2000 cells (max 400 per cell type)
+Augur subsampled to 2000 cells (max 400 per cell type)
+
+=== Augur-like: control_vs_disease ===
+
+=== Augur-like: control_vs_disease ===
+randomForest 4.7-1.2
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+   cell_type       auc      auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9987052 0.001150701     400         9              TRUE
+2 Suprabasal 0.9969934 0.005157188     400         9              TRUE
+3  Secretory 0.9850083 0.010411884     400         9              TRUE
+4   Ciliated 0.9785534 0.016586576     400         9              TRUE
+5  Glandular 0.8606706 0.029135916     400         7              TRUE
+   cell_type       auc      auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9987052 0.001150701     400         9              TRUE
+2 Suprabasal 0.9969934 0.005157188     400         9              TRUE
+3  Secretory 0.9850083 0.010411884     400         9              TRUE
+4   Ciliated 0.9785534 0.016586576     400         9              TRUE
+5  Glandular 0.8606706 0.029135916     400         7              TRUE
+
+=== Augur-like: ECRSwNP_vs_control ===
+
+=== Augur-like: ECRSwNP_vs_control ===
+   cell_type       auc       auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9995875 0.0007214344     312         6              TRUE
+2 Suprabasal 0.9990055 0.0014875738     276         6              TRUE
+3  Secretory 0.9946335 0.0073456919     261         6   cell_type       auc       auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9995875 0.0007214344     312         6              TRUE
+2 Suprabasal 0.9990055 0.0014875738     276         6              TRUE
+3  Secretory 0.9946335 0.0073456919     261         6              TRUE
+4   Ciliated 0.9378627 0.0701003291     284         6              TRUE
+              TRUE
+4   Ciliated 0.9378627 0.0701003291     284         6              TRUE
+
+=== Augur-like: nECRSwNP_vs_control ===
+
+=== Augur-like: nECRSwNP_vs_control ===
+   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9841524 0.01153398     210         6              TRUE
+2 Suprabasal 0.9812037 0.02254818     209         6              TRUE
+3   Ciliated 0.9515664 0.05797984     353   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1      Basal 0.9841524 0.01153398     210         6              TRUE
+2 Suprabasal 0.9812037 0.02254818     209         6              TRUE
+3   Ciliated 0.9515664 0.05797984     353         6              TRUE
+4  Secretory 0.9458223 0.04170615     237         6              TRUE
+5  Glandular 0.8516300 0.03690442     399         6              TRUE
+         6              TRUE
+4  Secretory 0.9458223 0.04170615     237         6              TRUE
+5  Glandular 0.8516300 0.03690442     399         6              TRUE
+
+=== Augur-like: ECRSwNP_vs_nECRSwNP ===
+
+=== Augur-like: ECRSwNP_vs_nECRSwNP ===
+   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1   cell_type       auc     auc_sd n_cells n_samples blocked_by_sample
+1 Suprabasal 0.8231418 0.07333460     315         6              TRUE
+2  Secretory 0.8030993 0.06939510     302         6              TRUE
+3      Basal 0.7910639 0.12850762     278         6              TRUE
+4   Ciliated 0.3405268 0.08047888     163         6              TRUE
+ Suprabasal 0.8231418 0.07333460     315         6              TRUE
+2  Secretory 0.8030993 0.06939510     302         6              TRUE
+3      Basal 0.7910639 0.12850762     278         6              TRUE
+4   Ciliated 0.3405268 0.08047888     163         6              TRUE
+Fontconfig warning: using without calling FcInit()
+Fontconfig warning: using without calling FcInit()
+null device 
+          1 
+null device 
+          1 
+Scale for colour is already present.
+Adding another scale for colour, which will replace the existing scale.
+Scale for colour is already present.
+Adding another scale for colour, which will replace the existing scale.
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/augur
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/augur
+
+
+========== epi_da 04 pseudobulk ==========
+========== epi_da 04 pseudobulk ==========
+Keeping cell types for pseudobulk: Ciliated, Suprabasal, Secretory, Basal
+Keeping cell types for pseudobulk: Ciliated, Suprabasal, Secretory, Basal
+==> Cell type: Basal
+==> Cell type: Basal
+==> Cell type: Ciliated
+==> Cell type: Ciliated
+==> Cell type: Secretory
+==> Cell type: Secretory
+==> Cell type: Suprabasal
+==> Cell type: Suprabasal
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/pseudobulk
+Done. Results in: /home/zsc/projects/NP_fastq_03/results/epithelial_da_v3_main5_v1_local/pseudobulk
+
+Done: run_epi_da (all)
+
+Done: run_epi_da (all)
+[2026-07-21T22:45:42+08:00] DONE local v3-main5 line
+[2026-07-21T22:45:42+08:00] DONE local v3-main5 line

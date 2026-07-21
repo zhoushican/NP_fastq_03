@@ -13,6 +13,9 @@ DA_MOD="${REPO}/06-epithelial-da"
 echo "========== 1) Build main5_v1 snapshot =========="
 (
   cd "$EPI_MOD"
+  export NP_MAIN5_SOURCE=np_fastq
+  export NP_MAIN5_SNAPSHOT_ID=main5_v1
+  export NP_MAIN5_EXPECTED_N=32997
   if [[ -x .pixi/envs/default/bin/Rscript ]]; then
     .pixi/envs/default/bin/Rscript scripts/23-subset_clean_main5_v1.R
   else

@@ -117,7 +117,8 @@ if (any(is.na(out$np_endotype))) {
 }
 
 stopifnot(length(Cells(out)) == ncol(out))
-parent_tab <- sort(table(out$epithelial_parent_final), decreasing = TRUE)
+parent_tab <- sort(table(as.character(out$epithelial_parent_final)), decreasing = TRUE)
+parent_tab <- parent_tab[parent_tab > 0]
 subtype_tab <- as.data.frame(table(
   epithelial_parent_final = out$epithelial_parent_final,
   epithelial_subtype_final = out$epithelial_subtype_final
@@ -184,12 +185,19 @@ manifest <- data.frame(
 write_tsv(manifest, file.path(manifest_dir, "INPUT_MANIFEST.tsv"))
 
 audit_lines <- c(
-  "# v3_main5_v1 audit",
+  paste0("# ", snapshot_id, " audit"),
   "",
+  paste0("- main5_source: ", main5_source),
   paste0("- Source: `", input_file, "`"),
   paste0("- Source clean n: ", ncol(seu)),
-  paste0("- main5 n: ", ncol(out), " (expected ", expected_n, ")"),
-  paste0("- pass_expected_n: ", ncol(out) == expected_n),
+  paste0(
+    "- main5 n: ", ncol(out),
+    if (is.na(expected_n)) "" else paste0(" (expected ", expected_n, ")")
+  ),
+  paste0(
+    "- pass_expected_n: ",
+    if (is.na(expected_n)) "NA (no expected n)" else ncol(out) == expected_n
+  ),
   paste0("- parents present: ", paste(names(parent_tab), collapse = ", ")),
   paste0("- parent set exact: ", setequal(names(parent_tab), keep_parents)),
   paste0("- Level3 subtypes kept: ", paste(unique(out$epithelial_subtype_final), collapse = ", ")),
@@ -206,7 +214,7 @@ qs::qsave(out, out_file)
 ## also copy count tables next to the qs for convenience
 file.copy(
   file.path(manifest_dir, "main5_parent_counts.tsv"),
-  file.path(out_dir, "main5_v1_parent_counts.tsv"),
+  file.path(out_dir, paste0(snapshot_id, "_parent_counts.tsv")),
   overwrite = TRUE
 )
 
