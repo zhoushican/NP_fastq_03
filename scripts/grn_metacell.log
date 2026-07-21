@@ -1,0 +1,266 @@
+
+========== Step 01 metacell (epi_main v3_main5_v1) ==========
+Loading epi_main: ../../results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean_main5_v1.qs
+Saved working Seurat object: 32997 cells
+Normalizing layer: counts
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Finding variable features for layer counts
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  C20orf85, RSPH1, C9orf24, SNTN, PIFO, TPPP3, C1orf194, AL357093.2, ERICH3, LRRIQ1 
+	   C5orf49, FAM183A, CAPSL, C9orf116, DNAH5, CCDC170, ROPN1L, DNAAF1, CDHR3, C11orf88 
+	   MORN5, EFCAB1, FAM92B, ZMYND10, SAXO2, CCDC78, TCTEX1D4, RSPH4A, C11orf97, DRC1 
+Negative:  MT1X, SFN, KRT17, EPAS1, S100A2, SGK1, S100A16, AQP5, CTSC, CSTA 
+	   HBEGF, KRT7, EMP1, AREG, NOS2, TM4SF1, KRT5, ADAM28, UGT2A1, POSTN 
+	   SOX4, CDC42EP5, VMO1, PTHLH, SERPINB4, ID3, EGR3, CST1, TNC, NRARP 
+PC_ 2 
+Positive:  LTF, AZGP1, DMBT1, LYZ, ZG16B, S100A1, STATH, PPP1R1B, TCN1, LRRC26 
+	   PIP, LPO, AC020656.1, ODAM, F5, RNASE1, CCL28, FDCSP, ATP2A3, KCNMA1 
+	   KCNN4, HTRA1, C6orf58, PIGR, BPIFA1, MIA, GJC3, TTYH1, BPIFB1, RTN1 
+Negative:  ALOX15, SFN, CSTB, S100A10, GSN, AQP3, ADH1C, CST1, GPX2, TXN 
+	   LBH, NOS2, CDH26, TSPAN1, CTSC, POSTN, CSTA, SGK1, AGR2, FABP5 
+	   PTHLH, CLDN1, S100A2, SERPINB4, KRT17, LGALS7B, NTRK2, SOX4, S100P, TFF3 
+PC_ 3 
+Positive:  WFDC2, SLPI, MUC1, TSPAN1, VSIG2, LYPD2, S100P, CDC42EP5, CEACAM5, GSN 
+	   MSLN, TFF3, AGR2, KRT7, VMO1, FAM3D, PIGR, LCN2, MUC5AC, BPIFB1 
+	   CREB3L1, SLC31A1, XBP1, SERPINB11, SLC6A14, TSPAN8, SPDEF, CRYM, SMIM22, PI3 
+Negative:  KRT5, MIR205HG, DST, BCAM, KRT15, TP63, S100A2, FLNA, NPPC, KRT17 
+	   DLK2, CAVIN1, MYC, IGFBP7, ELN, CH25H, SULT1E1, G0S2, JAG2, SNCG 
+	   ZFP36L2, CSRP2, FN1, EGFR, SPRY2, DKK3, LAMB1, TNC, POU3F1, ITM2A 
+PC_ 4 
+Positive:  CST1, CDH26, POSTN, ALOX15, NTRK2, FETUB, PTHLH, CSTA, SLC9B2, TRNP1 
+	   CD24, CCL26, SERPINB2, LGALS7B, GPX2, SHISA8, KRT6A, PAK1IP1, FAM110C, LBH 
+	   SERPINB4, LY6D, ANO1, EDN1, CDC42EP5, LRRC4, AC090004.2, NOS2, S100A1, PART1 
+Negative:  SCGB1A1, TMEM213, EPAS1, STEAP4, PTN, PTGFR, C3, CP, PRKAR2B, TFCP2L1 
+	   CLU, CXCL1, CA12, DUSP5, MT3, AKR1C1, SELP, SHISA2, MT2A, S100A4 
+	   CD74, NRARP, UGT2A1, PTGS2, FOXQ1, CRYM, RARRES1, EGFR, DNAJB1, AKR1C2 
+PC_ 5 
+Positive:  IGKC, IGHA1, IGLC2, IGHG3, IGHG1, IGHG4, TFF3, IGLC3, CFD, IGLC1 
+	   MUC5B, MUC5AC, C16orf89, SCGB2A1, VIM, IGHA2, IGHG2, CST4, IGFBP3, SERPINA1 
+	   JCHAIN, MT1F, CHP2, RAMP1, CP, BPIFB1, LINC02185, TGM2, VMO1, ITLN1 
+Negative:  TM4SF1, GPX2, TXN, SERPINB5, SDC4, S100A10, CLDN1, SFN, LGALS7, LYPD3 
+	   ITGA6, ALDH3A1, ITPKC, AQP3, CXCL8, CALML3, KRT6A, AKR1C2, LGALS7B, SERPINB13 
+	   TNFAIP3, NFKBIZ, CXCL2, DAPL1, S100A16, CSRP2, CLCA4, SERPINB4, CXCL1, DENND2C 
+Warning: Number of dimensions changing from 30 to 50
+Computing nearest neighbor graph
+Computing SNN
+Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
+
+Number of nodes: 32997
+Number of edges: 1200710
+
+Running Louvain algorithm...
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Maximum modularity in 10 random starts: 0.7212
+Number of communities: 112
+Elapsed time: 5 seconds
+Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
+
+Number of nodes: 32997
+Number of edges: 1200710
+
+Running Louvain algorithm...
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Maximum modularity in 10 random starts: 0.6341
+Number of communities: 173
+Elapsed time: 5 seconds
+Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
+
+Number of nodes: 32997
+Number of edges: 1200710
+
+Running Louvain algorithm...
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Maximum modularity in 10 random starts: 0.5736
+Number of communities: 240
+Elapsed time: 6 seconds
+Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
+
+Number of nodes: 32997
+Number of edges: 1200710
+
+Running Louvain algorithm...
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Maximum modularity in 10 random starts: 0.5270
+Number of communities: 301
+Elapsed time: 6 seconds
+Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
+
+Number of nodes: 32997
+Number of edges: 1200710
+
+Running Louvain algorithm...
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Maximum modularity in 10 random starts: 0.4893
+Number of communities: 367
+Elapsed time: 5 seconds
+Fontconfig warning: using without calling FcInit()
+Building metacells within each sample_id × parent stratum
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control1||Basal: 453 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control1||Ciliated: 62 cells -> 1 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control1||Glandular: 1264 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control1||Secretory: 573 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control1||Suprabasal: 502 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control2||Basal: 1393 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control2||Ciliated: 1004 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control2||Glandular: 1284 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control2||Secretory: 1488 cells -> 6 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control2||Suprabasal: 1468 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control3||Basal: 352 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control3||Ciliated: 602 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control3||Glandular: 780 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control3||Secretory: 629 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  Control3||Suprabasal: 461 cells -> 2 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP1||Basal: 300 cells -> 2 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP1||Ciliated: 155 cells -> 2 metacells
+  skip NP1||Glandular (n=6 < 15)
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP1||Secretory: 859 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP1||Suprabasal: 760 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP2||Basal: 1090 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP2||Ciliated: 190 cells -> 2 metacells
+  skip NP2||Glandular (n=6 < 15)
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP2||Secretory: 3309 cells -> 5 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP2||Suprabasal: 4469 cells -> 6 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP3||Basal: 347 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP3||Ciliated: 443 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP3||Glandular: 67 cells -> 1 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP3||Secretory: 2461 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP3||Suprabasal: 1532 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP4||Basal: 292 cells -> 2 metacells
+  skip NP4||Ciliated (n=10 < 15)
+  skip NP4||Glandular (n=10 < 15)
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP4||Secretory: 291 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP4||Suprabasal: 272 cells -> 2 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP5||Basal: 777 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP5||Ciliated: 231 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP5||Glandular: 51 cells -> 1 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP5||Secretory: 926 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP5||Suprabasal: 568 cells -> 4 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP6||Basal: 89 cells -> 1 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP6||Ciliated: 270 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP6||Glandular: 109 cells -> 2 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP6||Secretory: 449 cells -> 3 metacells
+Warning: Different features in new layer data than already exists for scale.data
+Warning: Number of dimensions changing from 50 to 20
+  NP6||Suprabasal: 343 cells -> 2 metacells
+Warning messages:
+1: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  pseudoinverse used at -1.525
+2: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  neighborhood radius 0.30103
+3: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  reciprocal condition number  4.7257e-16
+4: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  pseudoinverse used at -1.7286
+5: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  neighborhood radius 0.49818
+6: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  reciprocal condition number  6.9439e-16
+7: In simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  :
+  There are other near singularities as well. 0.090619
+Wrote metacell_counts.csv: 140 metacells x 18142 genes
+Output: /home/zsc/projects/NP_fastq_03/results/grn/np_epi_main_v3_main5_v1_pyscenic
+
+Done: epi_main step=01

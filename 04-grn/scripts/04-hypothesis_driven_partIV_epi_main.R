@@ -226,12 +226,17 @@ p <- VlnPlot(seu, features = TF_show, group.by = "celltype", split.by = "group",
 fn <- file.path(out_dir, glue("{TF_show}_VlnPlot.png"))
 ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
 
-p <- VlnPlot(seu, features = glue("{TF_show}(+)"), group.by = "celltype", split.by = "group", pt.size = 0) +
-  geom_vline(xintercept = 1:n_celltypes + 0.5, color = "gray80", linetype = "dashed") +
-  xlab(NULL) +
-  ylab("AUCell score")
 fn <- file.path(out_dir, glue("{TF_show}(+)_VlnPlot.png"))
-ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
+reg_feat <- glue("{TF_show}(+)")
+if (reg_feat %in% rownames(seu[["Regulon"]])) {
+  p <- VlnPlot(seu, features = reg_feat, assay = "Regulon", group.by = "celltype", split.by = "group", pt.size = 0) +
+    geom_vline(xintercept = 1:n_celltypes + 0.5, color = "gray80", linetype = "dashed") +
+    xlab(NULL) +
+    ylab("AUCell score")
+  ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
+} else {
+  message("Skip regulon VlnPlot, not found: ", reg_feat)
+}
 
 ## IRF9
 TF_show <- "IRF9"
@@ -241,9 +246,14 @@ p <- VlnPlot(seu, features = TF_show, group.by = "celltype", split.by = "group",
 fn <- file.path(out_dir, glue("{TF_show}_VlnPlot.png"))
 ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
 
-p <- VlnPlot(seu, features = glue("{TF_show}(+)"), group.by = "celltype", split.by = "group", pt.size = 0) +
-  geom_vline(xintercept = 1:n_celltypes + 0.5, color = "gray80", linetype = "dashed") +
-  xlab(NULL) +
-  ylab("AUCell score")
 fn <- file.path(out_dir, glue("{TF_show}(+)_VlnPlot.png"))
-ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
+reg_feat <- glue("{TF_show}(+)")
+if (reg_feat %in% rownames(seu[["Regulon"]])) {
+  p <- VlnPlot(seu, features = reg_feat, assay = "Regulon", group.by = "celltype", split.by = "group", pt.size = 0) +
+    geom_vline(xintercept = 1:n_celltypes + 0.5, color = "gray80", linetype = "dashed") +
+    xlab(NULL) +
+    ylab("AUCell score")
+  ggsave(fn, p, width = 8, height = 4, units = "in", dpi = 300)
+} else {
+  message("Skip regulon VlnPlot, not found: ", reg_feat)
+}

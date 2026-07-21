@@ -1,14 +1,40 @@
-## Shared paths for NP_fastq_03 Track B epithelial pySCENIC workflow.
+## Shared paths for NP_fastq_03 formal v3-main5 pySCENIC workflow.
+##
+## Input: course_consistent_82409_v3 → seurat_object_clean_main5_v1.qs
+## Do NOT mix with v3_ccreg / Track B.
+
+resolve_np_epi_variant <- function() {
+  v <- Sys.getenv("NP_EPI_VARIANT", unset = NA)
+  if (is.na(v) || v == "main5_v1") return("main5_v1")
+  if (identical(v, "")) return("")
+  if (v %in% c("5ct", "main5")) return("main5_v1")
+  v
+}
+
+np_epi_variant_tag <- function() {
+  v <- resolve_np_epi_variant()
+  if (nzchar(v)) paste0("_", v) else ""
+}
 
 np_epi_main_config <- function() {
+  variant <- resolve_np_epi_variant()
+  tag <- np_epi_variant_tag()
+  clean_dir <- "../../results/epi_integration/course_consistent_82409_v3/harmony"
+  input_qs <- if (variant == "main5_v1") {
+    file.path(clean_dir, "seurat_object_clean_main5_v1.qs")
+  } else if (nzchar(variant)) {
+    file.path(clean_dir, paste0("seurat_object_clean_", variant, ".qs"))
+  } else {
+    stop("NP_EPI_VARIANT must be main5_v1 for the formal v3-main5 line.")
+  }
   list(
-    input_qs = "../../results/epi_integration/NP_epithelial_integrated/harmony/seurat_object.qs",
-    pyscenic_dir = "../../results/grn/np_epi_trackb_pyscenic",
-    after_pyscenic_dir = "../../results/grn/np_epi_trackb_after_pyscenic",
+    input_qs = input_qs,
+    pyscenic_dir = paste0("../../results/grn/np_epi_main_v3", tag, "_pyscenic"),
+    after_pyscenic_dir = paste0("../../results/grn/np_epi_main_v3", tag, "_after_pyscenic"),
     cistarget_dir = "../data/cistarget",
     resource_dir = "../data/resource",
-    celltype_col = "epithelial_subtype",
-    level3_col = NULL,
+    celltype_col = "epithelial_parent_final",
+    level3_col = "epithelial_subtype_final",
     group_col = "condition",
     sample_col = "sample_id",
     condition_case = "NP",
@@ -20,6 +46,10 @@ np_epi_main_config <- function() {
     metacell_resolution = 50,
     resolutions = c(10, 20, 30, 40, 50),
     min_cells_per_group = 5,
+    ## build metacells inside each sample_id × parent (no cross-sample mixing)
+    metacell_within_sample_parent = TRUE,
+    min_cells_per_stratum = 15L,
+    stratum_resolution = 0.4,
     hallmark_gmt = "../data/resource/h.all.v2022.1.Hs.symbols.gmt",
     gencode_gtf = "../data/resource/gencode.v38.annotation.gtf.gz",
     gencode_rds = "../data/resource/gencode.v38.annotation.gtf.rds",
@@ -35,13 +65,16 @@ np_epi_config <- function(mode = c("binary", "ecrs", "ecrs_vs_necrs")) {
   if (mode == "binary") {
     return(cfg)
   }
+  tag <- np_epi_variant_tag()
   cfg$group_col <- "np_endotype"
   cfg$condition_ctrl <- "control"
   cfg$condition_case <- "ECRSwNP"
-    cfg$after_pyscenic_dir <- "../../results/grn/np_epi_trackb_ecrs_after_pyscenic"
+  cfg$after_pyscenic_dir <- paste0("../../results/grn/np_epi_main_v3", tag, "_ecrs_after_pyscenic")
   if (mode == "ecrs_vs_necrs") {
     cfg$condition_ctrl <- "nECRSwNP"
-    cfg$after_pyscenic_dir <- "../../results/grn/np_epi_trackb_ecrs_vs_necrs_after_pyscenic"
+    cfg$after_pyscenic_dir <- paste0(
+      "../../results/grn/np_epi_main_v3", tag, "_ecrs_vs_necrs_after_pyscenic"
+    )
   }
   cfg
 }

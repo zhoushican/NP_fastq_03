@@ -258,31 +258,111 @@ ggsave(
 )
 
 #### ---- step3: aggregate metacells ---- ####
-res_col <- paste0("RNA_snn_res.", metacell_resolution)
-stopifnot(res_col %in% colnames(seu[[]]))
-Idents(seu) <- res_col
-metacells <- CellsByIdentities(seu)
-names(metacells) <- paste0("metacell_", names(metacells))
-
-message("Metacells at resolution ", metacell_resolution, ": ", length(metacells))
-print(head(sort(sapply(metacells, length), decreasing = TRUE)))
-
 counts <- SeuratObject::LayerData(seu, layer = "counts")
-meta_counts <- sapply(metacells, function(x) {
-  rowSums(counts[, x, drop = FALSE])
-})
-colnames(meta_counts) <- names(metacells)
+manifest_rows <- list()
+
+if (isTRUE(cfg$metacell_within_sample_parent)) {
+  message("Building metacells within each sample_id × parent stratum")
+  sample_col <- cfg$sample_col
+  parent_col <- cfg$celltype_col
+  min_stratum <- cfg$min_cells_per_stratum
+  loc_res <- cfg$stratum_resolution
+  meta <- seu@meta.data
+  meta$cell <- rownames(meta)
+  meta$stratum <- paste(meta[[sample_col]], meta[[parent_col]], sep = "||")
+  stratum_cells <- split(meta$cell, meta$stratum)
+
+  meta_counts_list <- list()
+  for (stratum in sort(names(stratum_cells))) {
+    cells <- stratum_cells[[stratum]]
+    n_cells <- length(cells)
+    parts <- strsplit(stratum, "\\|\\|", fixed = FALSE)[[1]]
+    sid <- parts[1]
+    parent <- parts[2]
+    if (n_cells < min_stratum) {
+      message("  skip ", stratum, " (n=", n_cells, " < ", min_stratum, ")")
+      manifest_rows[[length(manifest_rows) + 1L]] <- data.frame(
+        sample_id = sid,
+        epithelial_parent_final = parent,
+        n_cells = n_cells,
+        n_metacells = 0L,
+        status = "skipped_low_n",
+        stringsAsFactors = FALSE
+      )
+      next
+    }
+    sub <- subset(seu, cells = cells)
+    sub <- NormalizeData(sub, verbose = FALSE)
+    n_hvg <- min(2000L, max(500L, nrow(sub) - 1L))
+    sub <- FindVariableFeatures(sub, nfeatures = n_hvg, verbose = FALSE)
+    sub <- ScaleData(sub, verbose = FALSE)
+    npcs <- min(20L, ncol(sub) - 1L, length(VariableFeatures(sub)))
+    if (npcs < 5L) {
+      message("  skip ", stratum, " (npcs=", npcs, ")")
+      next
+    }
+    sub <- RunPCA(sub, npcs = npcs, verbose = FALSE)
+    sub <- FindNeighbors(sub, dims = 1:npcs, verbose = FALSE)
+    sub <- FindClusters(sub, resolution = loc_res, verbose = FALSE)
+    Idents(sub) <- "seurat_clusters"
+    mcells <- CellsByIdentities(sub)
+    sub_counts <- SeuratObject::LayerData(sub, layer = "counts")
+    n_mc <- 0L
+    for (cl in names(mcells)) {
+      mc_cells <- mcells[[cl]]
+      if (length(mc_cells) < 3L) next
+      mc_name <- paste0("mc_", sid, "_", parent, "_", cl)
+      meta_counts_list[[mc_name]] <- Matrix::rowSums(sub_counts[, mc_cells, drop = FALSE])
+      n_mc <- n_mc + 1L
+    }
+    manifest_rows[[length(manifest_rows) + 1L]] <- data.frame(
+      sample_id = sid,
+      epithelial_parent_final = parent,
+      n_cells = n_cells,
+      n_metacells = n_mc,
+      status = if (n_mc > 0L) "ok" else "no_metacell",
+      stringsAsFactors = FALSE
+    )
+    message("  ", stratum, ": ", n_cells, " cells -> ", n_mc, " metacells")
+  }
+  if (!length(meta_counts_list)) {
+    stop("No metacells produced in any sample×parent stratum.")
+  }
+  meta_counts <- do.call(cbind, meta_counts_list)
+  colnames(meta_counts) <- names(meta_counts_list)
+} else {
+  res_col <- paste0("RNA_snn_res.", metacell_resolution)
+  stopifnot(res_col %in% colnames(seu[[]]))
+  Idents(seu) <- res_col
+  metacells <- CellsByIdentities(seu)
+  names(metacells) <- paste0("metacell_", names(metacells))
+  message("Metacells at resolution ", metacell_resolution, ": ", length(metacells))
+  print(head(sort(sapply(metacells, length), decreasing = TRUE)))
+  meta_counts <- sapply(metacells, function(x) {
+    rowSums(counts[, x, drop = FALSE])
+  })
+  colnames(meta_counts) <- names(metacells)
+}
 
 #### ---- step4: pySCENIC input matrix ---- ####
 meta_counts <- t(meta_counts)
 
 min_expr_in_metacells <- 3
 expr_in_metacells <- colSums(meta_counts > 0)
-meta_counts <- meta_counts[, expr_in_metacells >= min_expr_in_metacells]
+meta_counts <- meta_counts[, expr_in_metacells >= min_expr_in_metacells, drop = FALSE]
 
 cisdb <- arrow::read_feather(cisdb_path)
 cisdb_genes <- colnames(cisdb)
-meta_counts <- meta_counts[, colnames(meta_counts) %in% cisdb_genes]
+meta_counts <- meta_counts[, colnames(meta_counts) %in% cisdb_genes, drop = FALSE]
+
+if (length(manifest_rows)) {
+  manifest <- do.call(rbind, manifest_rows)
+  utils::write.table(
+    manifest,
+    file.path(out_dir, "metacell_stratum_manifest.tsv"),
+    sep = "\t", quote = FALSE, row.names = FALSE
+  )
+}
 
 write.csv(meta_counts, file.path(out_dir, "metacell_counts.csv"), row.names = TRUE)
 qs::qsave(seu, file.path(out_dir, "seurat_object.qs"))

@@ -1,7 +1,8 @@
-## Build v3-main5 snapshot for the formal 04/05/06 (+ later trajectory) line.
+## Build v3-main5 snapshot for 04/05/06 (+ trajectory).
 ##
-## Source of truth: NP_fastq audited course_consistent_82409_v3 clean object
-## (35,340 cells). Do NOT use NP_fastq_03 local v3 (different naming) or v3_ccreg.
+## NP_MAIN5_SOURCE:
+##   local     — NP_fastq_03 epi_integration clean (default for reproducible local line)
+##   np_fastq  — NP_fastq audited clean (35,340; publication-aligned snapshot)
 ##
 ## Keep parents: Basal, Suprabasal, Secretory, Ciliated, Glandular
 ## Drop: Cycling_Basal, Ionocyte, Tuft/Brush_Tuft (and any other non-main5)
@@ -18,23 +19,43 @@ script_file <- sub(
   grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[[1]]
 )
 project_dir <- normalizePath(file.path(dirname(script_file), "../.."), mustWork = TRUE)
-
-## Formal audited v3 clean (publication backbone)
-input_file <- Sys.getenv(
-  "NP_MAIN5_INPUT",
-  "/home/zsc/projects/NP_fastq/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean.qs"
-)
-out_dir <- file.path(
+harmony_dir <- file.path(
   project_dir,
   "results/epi_integration/course_consistent_82409_v3/harmony"
 )
-out_file <- file.path(out_dir, "seurat_object_clean_main5_v1.qs")
-manifest_dir <- file.path(project_dir, "results/epi_integration/course_consistent_82409_v3/main5_v1")
+
+main5_source <- tolower(Sys.getenv("NP_MAIN5_SOURCE", "local"))
+snapshot_id <- Sys.getenv("NP_MAIN5_SNAPSHOT_ID", unset = NA)
+if (is.na(snapshot_id) || !nzchar(snapshot_id)) {
+  snapshot_id <- if (main5_source == "np_fastq") "main5_v1" else "main5_v1_local"
+}
+
+default_input <- if (main5_source == "np_fastq") {
+  "/home/zsc/projects/NP_fastq/results/epi_integration/course_consistent_82409_v3/harmony/seurat_object_clean.qs"
+} else {
+  file.path(harmony_dir, "seurat_object_clean.qs")
+}
+input_file <- Sys.getenv("NP_MAIN5_INPUT", default_input)
+out_dir <- harmony_dir
+out_file <- file.path(out_dir, paste0("seurat_object_clean_", snapshot_id, ".qs"))
+manifest_dir <- file.path(
+  project_dir,
+  "results/epi_integration/course_consistent_82409_v3",
+  snapshot_id
+)
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(manifest_dir, recursive = TRUE, showWarnings = FALSE)
 
 keep_parents <- c("Basal", "Suprabasal", "Secretory", "Ciliated", "Glandular")
-expected_n <- as.integer(Sys.getenv("NP_MAIN5_EXPECTED_N", "32997"))
+expected_n_env <- Sys.getenv("NP_MAIN5_EXPECTED_N", unset = NA)
+expected_n <- if (is.na(expected_n_env) || !nzchar(expected_n_env)) {
+  NA_integer_
+} else {
+  as.integer(expected_n_env)
+}
+if (main5_source == "np_fastq" && is.na(expected_n)) {
+  expected_n <- 32997L
+}
 
 stopifnot(file.exists(input_file))
 seu <- qs::qread(input_file)
@@ -60,7 +81,7 @@ message(
   "Keeping ", length(cells), "/", ncol(seu),
   " cells across parents: ", paste(keep_parents, collapse = ", ")
 )
-if (length(cells) != expected_n) {
+if (!is.na(expected_n) && length(cells) != expected_n) {
   warning(
     "main5 n=", length(cells), " differs from expected ", expected_n,
     ". Proceeding, but audit carefully."
@@ -139,19 +160,20 @@ git_hash <- tryCatch(
 )
 manifest <- data.frame(
   key = c(
-    "snapshot_id", "source_project", "source_object", "source_n_clean",
+    "snapshot_id", "main5_source", "source_project", "source_object", "source_n_clean",
     "filter_rule", "keep_parents", "n_main5", "expected_n_main5",
     "output_object", "manifest_dir", "np_fastq_git_short", "created_at"
   ),
   value = c(
-    "v3_main5_v1",
-    "/home/zsc/projects/NP_fastq",
+    snapshot_id,
+    main5_source,
+    if (main5_source == "np_fastq") "/home/zsc/projects/NP_fastq" else project_dir,
     input_file,
     as.character(ncol(seu)),
     "is_epithelial_clean==TRUE & epithelial_parent_final %in% main5",
     paste(keep_parents, collapse = ","),
     as.character(ncol(out)),
-    as.character(expected_n),
+    if (is.na(expected_n)) "NA" else as.character(expected_n),
     out_file,
     manifest_dir,
     ifelse(is.na(git_hash), "NA", git_hash),
